@@ -1,0 +1,68 @@
+services:
+  web:
+    build: .
+    container_name: shopmee-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./Shopmee:/var/www/html
+    command: >
+      sh -c "
+        if [ ! -f .env ]; then
+          cp .env.example .env &&
+          sed -i 's/^#* *DB_CONNECTION=.*/DB_CONNECTION=mysql/' .env &&
+          sed -i 's/^#* *DB_HOST=.*/DB_HOST=db/' .env &&
+          sed -i 's/^#* *DB_PORT=.*/DB_PORT=3306/' .env &&
+          sed -i 's/^#* *DB_DATABASE=.*/DB_DATABASE=shopmee/' .env &&
+          sed -i 's/^#* *DB_USERNAME=.*/DB_USERNAME=root/' .env &&
+          sed -i 's/^#* *DB_PASSWORD=.*/DB_PASSWORD=/' .env;
+        fi &&
+        if [ ! -d vendor ]; then composer install --no-interaction; fi &&
+        if ! grep -q '^APP_KEY=base64:' .env; then php artisan key:generate --force; fi &&
+        php artisan storage:link 2>/dev/null || true &&
+        chmod -R 777 storage bootstrap/cache &&
+        apache2-foreground
+      "
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: shopmee-db
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: shopmee
+    ports:
+      - "3306:3306"
+    volumes:
+      - shopmee_mysql_data:/var/lib/mysql
+      - ./db-init:/docker-entrypoint-initdb.d
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: shopmee-pma
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: ""
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+
+  ui:
+    image: node:20-alpine
+    container_name: shopmee-ui
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./shopmee-ui:/app
+      - shopmee_ui_node_modules:/app/node_modules
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+    depends_on:
+      - web
+
+volumes:
+  shopmee_mysql_data:
+  shopmee_ui_node_modules:

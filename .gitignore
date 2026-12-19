@@ -1,0 +1,11 @@
+﻿**/node_modules/
+**/vendor/
+Shopmee/.env
+Shopmee/public/storage
+Shopmee/storage/logs/*.log
+Shopmee/storage/framework/cache/*
+Shopmee/storage/framework/sessions/*
+Shopmee/storage/framework/views/*
+!Shopmee/storage/app/public/products/*.jpg
+.DS_Store
+Thumbs.db
