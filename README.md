@@ -11,7 +11,7 @@
 | 1 | Đổng Quốc Thái | 50.01.104.143 | Trưởng nhóm  |
 | 2 | Trần Nguyễn Xuân Sơn | 50.01.104.135 |  |
 | 3 | Nguyễn Hoàng Long | 50.01.104.085 |  |
-| 4 | <Họ tên TV 4> | <Nhập MSSV> |  |
+| 4 | Đặng Nhật Tinh | 50.01.104. |  |
 
 ## 3. Cấu trúc quản lý trên GitHub
 * **Bảng công việc (Projects):** Theo dõi tiến độ qua 4 trạng thái: `To do` $\rightarrow$ `In progress` $\rightarrow$ `Review` $\rightarrow$ `Done`.
