@@ -1,0 +1,46 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37
+Configuration: Shopmee/phpunit.xml
+
+.............F..............F.................................... 65 / 84 ( 77%)
+...................                                               84 / 84 (100%)
+
+Time: 00:01.131, Memory: 60.50 MB
+
+There were 2 failures:
+
+1) Tests\Feature\AdminApiTest::test_admin_revenue_includes_shop_breakdown
+Failed asserting that Array &0 [
+    0 => Array &1 [
+        'shop_id' => 1,
+        'shop_name' => 'Shop A',
+        'total_revenue' => '200000.00',
+        'total_admin_commission' => '10000.00',
+        'total_orders_completed' => 1,
+        'total_products_sold' => 2,
+    ],
+    1 => Array &2 [
+        'shop_id' => 2,
+        'shop_name' => 'Shop B',
+        'total_revenue' => '150000.00',
+        'total_admin_commission' => '7500.00',
+        'total_orders_completed' => 1,
+        'total_products_sold' => 3,
+    ],
+] is identical to true.
+
+Shopmee/vendor/laravel/framework/src/Illuminate/Testing/AssertableJsonString.php:243
+Shopmee/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:880
+Shopmee/tests/Feature/AdminApiTest.php:452
+
+2) Tests\Feature\MomoPaymentTest::test_checkout_with_momo_fails_when_external_api_fails
+Expected response status code [400] but received 201.
+Failed asserting that 201 is identical to 400.
+
+Shopmee/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+Shopmee/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+Shopmee/tests/Feature/MomoPaymentTest.php:138
+
+FAILURES!
+Tests: 84, Assertions: 348, Failures: 2.

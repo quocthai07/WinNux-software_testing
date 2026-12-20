@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Domain\Cart\CartRules;
 use App\Models\Cart;
 use App\Models\CartItem;
 use App\Models\ProductVariant;
@@ -16,7 +17,8 @@ class CartService
     public function addToCart(string $userId, array $data)
     {
         $variantId = $data['product_variant_id'];
-        $quantity  = $data['quantity'];
+        // AddToCartRequest đã kiểm tra integer|min:1, kể cả số nguyên ở dạng chuỗi.
+        $quantity = filter_var($data['quantity'], FILTER_VALIDATE_INT);
 
         // 1. Kiểm tra kho hàng của biến thể sản phẩm
         $variant = ProductVariant::query()->find($variantId);
@@ -24,7 +26,7 @@ class CartService
             throw new Exception('Biến thể sản phẩm không tồn tại.', 404);
         }
 
-        if ($variant->stock_quantity < $quantity) {
+        if (! CartRules::allowsQuantity($quantity, $variant->stock_quantity)) {
             throw new Exception("Sản phẩm này chỉ còn {$variant->stock_quantity} cái trong kho, không đủ đáp ứng.", 400);
         }
 
@@ -45,7 +47,7 @@ class CartService
             if ($cartItem) {
                 // Tình huống đã có: Tính tổng số lượng mới xem có vượt kho không
                 $newQuantity = $cartItem->quantity + $quantity;
-                if ($variant->stock_quantity < $newQuantity) {
+                if (! CartRules::allowsQuantity($newQuantity, $variant->stock_quantity)) {
                     throw new Exception("Tổng số lượng trong giỏ hàng ({$newQuantity}) vượt quá số lượng kho hiện có.", 400);
                 }
 
@@ -155,7 +157,7 @@ class CartService
             throw new Exception('Biến thể sản phẩm không tồn tại.', 404);
         }
 
-        if ($variant->stock_quantity < $quantity) {
+        if (! CartRules::allowsQuantity($quantity, $variant->stock_quantity)) {
             throw new Exception("Sản phẩm này chỉ còn {$variant->stock_quantity} cái trong kho, không đủ đáp ứng.", 400);
         }
 

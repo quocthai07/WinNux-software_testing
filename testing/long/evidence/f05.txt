@@ -1,0 +1,15 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37
+Configuration: /var/www/html/phpunit.xml
+
+...                                                                 3 / 3 (100%)
+
+Time: 00:07.953, Memory: 42.50 MB
+
+Checkout Stock (Tests\Feature\CheckoutStock)
+ ✔ Cod debits stock and only owner can cancel once
+ ✔ Second detail write failure rolls back order stock and cart
+ ✔ Checkout uses only selected lines and current price
+
+OK (3 tests, 34 assertions)
