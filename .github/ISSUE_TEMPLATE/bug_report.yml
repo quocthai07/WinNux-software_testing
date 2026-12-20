@@ -1,0 +1,60 @@
+name: Báo cáo lỗi (Bug Report)
+description: Mẫu ghi nhận lỗi kiểm thử ShopMee theo chuẩn COMP1307
+title: "[BUG-XX] "
+labels: ["bug"]
+body:
+  - type: input
+    id: req_id
+    attributes:
+      label: Mã yêu cầu / Test Case liên quan
+      placeholder: "VD: R04.2 / TC-045"
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Mức độ nghiêm trọng (Severity)
+      options:
+        - Critical (Nghiêm trọng)
+        - High (Cao)
+        - Medium (Trung bình)
+        - Low (Thấp)
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Độ ưu tiên (Priority)
+      options:
+        - P1 - Khẩn cấp
+        - P2 - Cao
+        - P3 - Trung bình
+        - P4 - Thấp
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện (Steps to Reproduce)
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kết quả mong đợi (theo đặc tả)
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Kết quả thực tế
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Bằng chứng (Ảnh chụp màn hình / Log / Response API)
+  - type: textarea
+    id: five_whys
+    attributes:
+      label: Phân tích nguyên nhân gốc (5 Whys)

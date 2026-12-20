@@ -1,0 +1,56 @@
+name: COMP1307 CI - ShopMee Testing
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  phpunit:
+    name: PHPUnit Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.2 with PCOV
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mbstring, pdo_mysql, zip
+          coverage: pcov
+
+      - name: Install Laravel dependencies
+        working-directory: Shopmee
+        run: |
+          cp -n .env.example .env || true
+          composer install --no-interaction --prefer-dist
+          php artisan key:generate --force
+
+      - name: Run PHPUnit Unit Tests
+        working-directory: Shopmee
+        run: ./vendor/bin/phpunit --testsuite=Unit
+
+  playwright:
+    name: Playwright E2E Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run Playwright tests (if configured)
+        run: |
+          if [ -f tests/e2e/package.json ]; then
+            cd tests/e2e
+            npm ci
+            npx playwright install --with-deps chromium
+            npx playwright test
+          else
+            echo "Playwright suite in tests/e2e/ not added yet - skipping."
+          fi
