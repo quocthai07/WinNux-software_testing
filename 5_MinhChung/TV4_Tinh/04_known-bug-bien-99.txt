@@ -1,0 +1,29 @@
+$ php vendor/bin/phpunit --testdox --group known-bug tests/Unit
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37
+Configuration: /var/www/html/phpunit.xml
+
+F.F                                                                 3 / 3 (100%)
+
+Time: 00:00.707, Memory: 10.00 MB
+
+Cart Rules Ep Bva (Tests\Unit\CartRulesEpBva)
+ ✘ kiemTraSoLuongMua biên 99: SM-UT-027 BVA q = S = 100
+   │
+   │ Failed asserting that true is identical to false.
+   │
+   │ /var/www/html/tests/Unit/CartRulesEpBvaTest.php:44
+   │
+
+Cart Rules White Box (Tests\Unit\CartRulesWhiteBox)
+ ✔ kiemTraSoLuongMua biên 99 của R04.1: WB-SL-05 q = 99, tồn 200
+ ✘ kiemTraSoLuongMua biên 99 của R04.1: WB-SL-06 q = 100, tồn 200
+   │
+   │ Failed asserting that true is identical to false.
+   │
+   │ /var/www/html/tests/Unit/CartRulesWhiteBoxTest.php:43
+   │
+
+FAILURES!
+Tests: 3, Assertions: 3, Failures: 2.

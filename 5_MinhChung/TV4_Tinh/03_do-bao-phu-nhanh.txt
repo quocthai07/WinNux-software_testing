@@ -1,0 +1,26 @@
+$ php -d memory_limit=768M -d zend_extension=xdebug -d xdebug.mode=coverage vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --exclude-group known-bug --coverage-filter app/Domain/Cart --path-coverage --coverage-text --coverage-html /tmp/cov-tinh tests/Unit/CartRulesWhiteBoxTest.php tests/Unit/CartRulesEpBvaTest.php
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37 with Xdebug 3.5.3
+
+....................                                              20 / 20 (100%)
+
+Time: 00:03.624, Memory: 166.00 MB
+
+OK (20 tests, 20 assertions)
+
+Generating code coverage report in HTML format ... done [00:04.629]
+
+
+Code Coverage Report:
+  2026-12-20 13:54:03
+
+ Summary:
+  Classes: 100.00% (1/1)
+  Methods: 100.00% (2/2)
+  Paths:   75.00% (6/8)
+  Branches:   100.00% (11/11)
+  Lines:   100.00% (9/9)
+
+App\Domain\Cart\CartRules
+  Methods: 100.00% ( 2/ 2)   Paths:  75.00% (  6/  8)   Branches: 100.00% ( 11/ 11)   Lines: 100.00% (  9/  9)

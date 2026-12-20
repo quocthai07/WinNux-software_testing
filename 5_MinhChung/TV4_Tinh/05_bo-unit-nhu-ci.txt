@@ -1,0 +1,11 @@
+$ php vendor/bin/phpunit --testsuite=Unit
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37
+Configuration: /var/www/html/phpunit.xml
+
+.........................................                         41 / 41 (100%)
+
+Time: 00:00.250, Memory: 10.00 MB
+
+OK (41 tests, 51 assertions)

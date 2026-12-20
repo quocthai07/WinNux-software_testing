@@ -1,0 +1,35 @@
+$ php vendor/bin/phpunit --testdox tests/Unit/CartRulesWhiteBoxTest.php tests/Unit/CartRulesEpBvaTest.php
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37
+Configuration: /var/www/html/phpunit.xml
+
+....................                                              20 / 20 (100%)
+
+Time: 00:00.702, Memory: 10.00 MB
+
+Cart Rules Ep Bva (Tests\Unit\CartRulesEpBva)
+ ✔ kiemTraSoLuongMua EP/BVA: SM-UT-021 EP kiểu null
+ ✔ kiemTraSoLuongMua EP/BVA: SM-UT-022 EP kiểu bool
+ ✔ kiemTraSoLuongMua EP/BVA: SM-UT-023 BVA tồn kho nhỏ nhất, q = S = 1
+ ✔ kiemTraSoLuongMua EP/BVA: SM-UT-024 BVA tồn kho nhỏ nhất, q = S + 1
+ ✔ kiemTraSoLuongMua EP/BVA: SM-UT-025 BVA ngay dưới biên 99
+ ✔ kiemTraSoLuongMua EP/BVA: SM-UT-026 BVA q = S = 99
+ ✔ tinhTongGioHang EP/BVA: SM-UT-028 BVA đơn giá nhỏ nhất 0.01, q = 1
+ ✔ tinhTongGioHang EP/BVA: SM-UT-029 BVA đơn giá 0.01, q = 99
+ ✔ tinhTongGioHang EP/BVA: SM-UT-030 BVA q = 99 với đơn giá thường
+ ✔ tinhTongGioHang EP/BVA: SM-UT-031 EP đơn giá 1 chữ số lẻ
+ ✔ tinhTongGioHang EP/BVA: SM-UT-032 EP đơn giá không có phần lẻ
+
+Cart Rules White Box (Tests\Unit\CartRulesWhiteBox)
+ ✔ kiemTraSoLuongMua(5, 10) theo đường cơ sở: WB-SL-01 P1 1-3-4-6-7, MC/DC (S,S)
+ ✔ kiemTraSoLuongMua(2.5, 10) theo đường cơ sở: WB-SL-02 P2 1-2-7, số thực
+ ✔ kiemTraSoLuongMua(0, 10) theo đường cơ sở: WB-SL-03 P3 1-3-5-7, MC/DC (Đ,S)
+ ✔ kiemTraSoLuongMua(11, 10) theo đường cơ sở: WB-SL-04 P4 1-3-4-5-7, MC/DC (S,Đ)
+ ✔ tinhTongGioHang kiểm thử vòng lặp: WB-TT-01 lặp 0 lần, giỏ rỗng
+ ✔ tinhTongGioHang kiểm thử vòng lặp: WB-TT-02 lặp 1 lần
+ ✔ tinhTongGioHang kiểm thử vòng lặp: WB-TT-03 lặp 2 lần
+ ✔ tinhTongGioHang kiểm thử vòng lặp: WB-TT-04 lặp m = 5 lần
+ ✔ tinhTongGioHang kiểm thử vòng lặp: WB-TT-05 lặp 100 lần, cộng dồn số lẻ
+
+OK (20 tests, 20 assertions)
