@@ -1,0 +1,7 @@
+Chrome 158.0.8127.110 | http://localhost:5173/cart | khach1 (seed)
+Line totals (VND): 1180000, 150000
+Select both = 1330000 VND (OK)
+Select 2 x 590000 only = 1180000 VND (OK)
+Select none = 0 VND (OK)
+Select 1 x 150000 only = 150000 VND (OK)
+Logout HTTP 200

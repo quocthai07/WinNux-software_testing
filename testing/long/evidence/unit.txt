@@ -1,0 +1,45 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37 with Xdebug 3.5.3
+
+....................                                              20 / 20 (100%)
+
+Time: 00:01.818, Memory: 166.00 MB
+
+Cart Rules (Tests\Unit\CartRules)
+ ✔ Quantity with data set "SM-UT-001"
+ ✔ Quantity with data set "SM-UT-002"
+ ✔ Quantity with data set "SM-UT-003"
+ ✔ Quantity with data set "SM-UT-004"
+ ✔ Quantity with data set "SM-UT-005"
+ ✔ Quantity with data set "SM-UT-006"
+ ✔ Quantity with data set "SM-UT-007"
+ ✔ Quantity with data set "SM-UT-008"
+ ✔ Quantity with data set "SM-UT-009"
+ ✔ Quantity with data set "SM-UT-010"
+ ✔ Total with data set "SM-UT-011"
+ ✔ Total with data set "SM-UT-012"
+ ✔ Total with data set "SM-UT-013"
+ ✔ Total with data set "SM-UT-014"
+ ✔ Total with data set "SM-UT-015"
+ ✔ Total with data set "SM-UT-016"
+ ✔ Total with data set "SM-UT-017"
+ ✔ Total with data set "SM-UT-018"
+ ✔ Total with data set "SM-UT-019"
+ ✔ Total with data set "SM-UT-020"
+
+OK (20 tests, 30 assertions)
+
+
+Code Coverage Report:
+  2026-12-20 07:22:42
+
+ Summary:
+  Classes: 100.00% (1/1)
+  Methods: 100.00% (2/2)
+  Paths:   87.50% (7/8)
+  Branches:   100.00% (11/11)
+  Lines:   100.00% (9/9)
+
+App\Domain\Cart\CartRules
+  Methods: 100.00% ( 2/ 2)   Paths:  87.50% (  7/  8)   Branches: 100.00% ( 11/ 11)   Lines: 100.00% (  9/  9)

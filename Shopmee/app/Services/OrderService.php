@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Domain\Cart\CartRules;
 use App\Models\Order;
 use App\Models\Shop;
 use App\Models\Cart;
@@ -86,19 +87,15 @@ class OrderService
                 throw new Exception('Không thể thanh toán do không có sản phẩm nào được chọn.', 400);
             }
 
-            $totalAmount = 0;
             $itemsToInsert = [];
 
             // 2. Duyệt qua danh sách sản phẩm được chọn để kiểm tra tồn kho và gom tiền
             foreach ($cartItems as $item) {
                 $variant = $item->productVariant;
 
-                if ($variant->stock_quantity < $item->quantity) {
+                if (! CartRules::allowsQuantity($item->quantity, $variant->stock_quantity)) {
                     throw new Exception("Sản phẩm '{$variant->variant_name}' trong kho không đủ số lượng đáp ứng.", 400);
                 }
-
-                $itemSubtotal = $variant->price * $item->quantity; 
-                $totalAmount += $itemSubtotal;
 
                 $itemsToInsert[] = [
                     'product_variant_id' => $variant->id,
@@ -112,7 +109,7 @@ class OrderService
             $order = Order::query()->create([
                 'user_id'         => $userId,
                 'user_address_id' => $data['user_address_id'],
-                'total_amount'    => $totalAmount,
+                'total_amount'    => CartRules::total($itemsToInsert),
                 'description'     => $data['description'] ?? null,
                 'status'          => OrderStatus::Pending->value,        // Sử dụng giá trị Enum của bạn
                 'payment_status'  => PaymentStatus::Pending->value,

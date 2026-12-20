@@ -1,0 +1,14 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37
+Configuration: /var/www/html/phpunit.xml
+
+RR12: A HTTP 500, B committed, orders=1, items=1, stock=0, A cart=1
+.                                                                   1 / 1 (100%)
+
+Time: 00:09.152, Memory: 42.50 MB
+
+Last Stock My Sql (Tests\Integration\LastStockMySql)
+ ✔ Two mysql sessions cannot sell the last unit twice
+
+OK (1 test, 14 assertions)
