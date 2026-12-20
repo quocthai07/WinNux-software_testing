@@ -1,0 +1,4 @@
+App\Domain\Cart\CartRules->allowsQuantity
+[{"path":[0,8],"hit":1},{"path":[0,10,13,15,16],"hit":1},{"path":[0,10,13,15,18],"hit":1},{"path":[0,10,15,16],"hit":1},{"path":[0,10,15,18],"hit":0}]
+App\Domain\Cart\CartRules->total
+[{"path":[0,7,8,7,24],"hit":1},{"path":[0,7,24],"hit":1},{"path":[0,24],"hit":1}]

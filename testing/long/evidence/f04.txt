@@ -1,0 +1,32 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37
+Configuration: /var/www/html/phpunit.xml
+
+....................                                              20 / 20 (100%)
+
+Time: 00:10.267, Memory: 46.50 MB
+
+Cart F04 (Tests\Feature\CartF04)
+ ✔ Cart with data set "SM-F04-001"
+ ✔ Cart with data set "SM-F04-002"
+ ✔ Cart with data set "SM-F04-003"
+ ✔ Cart with data set "SM-F04-004"
+ ✔ Cart with data set "SM-F04-005"
+ ✔ Cart with data set "SM-F04-006"
+ ✔ Cart with data set "SM-F04-007"
+ ✔ Cart with data set "SM-F04-008"
+ ✔ Cart with data set "SM-F04-009"
+ ✔ Cart with data set "SM-F04-010"
+ ✔ Cart with data set "SM-F04-011"
+ ✔ Cart with data set "SM-F04-012"
+ ✔ Cart with data set "SM-F04-013"
+ ✔ Cart with data set "SM-F04-014"
+ ✔ Cart with data set "SM-F04-015"
+ ✔ Cart with data set "SM-F04-016"
+ ✔ Cart with data set "SM-F04-017"
+ ✔ Cart with data set "SM-F04-018"
+ ✔ Cart with data set "SM-F04-019"
+ ✔ Cart with data set "SM-F04-020"
+
+OK (20 tests, 371 assertions)
