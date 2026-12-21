@@ -1,0 +1,10 @@
+
+Running 5 tests using 1 worker
+
+  ok 1 long-r04-r05.spec.js:34:1 › PW-06 | TC-042 | Thêm một sản phẩm vào giỏ (2.1s)
+  ok 2 long-r04-r05.spec.js:48:1 › PW-07 | TC-055 | Tăng A và tính lại tổng hai dòng (2.7s)
+  ok 3 long-r04-r05.spec.js:60:1 › PW-08 | TC-059 | Xóa sản phẩm cuối cùng (2.8s)
+  ok 4 long-r04-r05.spec.js:70:1 › PW-09 | TC-067 | Đặt COD và kiểm tra lưu đơn (2.4s)
+  ok 5 long-r04-r05.spec.js:87:1 › PW-10 | TC-076 | Chủ đơn hủy khi chờ xác nhận (2.8s)
+
+  5 passed (13.6s)
