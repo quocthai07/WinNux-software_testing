@@ -1,13 +1,6 @@
 <?php
 
-// Dữ liệu giả độc lập. Chạy từ CLI trên database tạm, không dùng tài khoản của shop.
-use App\Enums\UserRole;
-use App\Models\Cart;
-use App\Models\Product;
-use App\Models\ProductVariant;
-use App\Models\Shop;
-use App\Models\User;
-use App\Models\UserAddress;
+// Chỉ dùng với một bản FullTestDataSeeder riêng cho phiên kiểm thử, chạy tuần tự.
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\DB;
 
@@ -25,64 +18,100 @@ if (DB::connection()->getDriverName() !== 'mysql'
     throw new RuntimeException('Unexpected database.');
 }
 
-$input = json_decode(stream_get_contents(STDIN), true, flags: JSON_THROW_ON_ERROR);
-$out = [];
-if ($argv[1] === 'setup') {
-    $run = bin2hex(random_bytes(5));
-    $out = DB::transaction(function () use ($run, $input) {
-        $seller = User::factory()->create(['role' => UserRole::Seller, 'email' => "shop-$run@example.test"]);
-        $shop = Shop::factory()->create(['owner_id' => $seller->id, 'name' => 'Shop kiểm thử']);
-        $cases = [];
-        foreach ($input as $id => $config) {
-            $buyer = User::factory()->create(['email' => "tc$id-$run@example.test", 'name' => "Khách TC-$id"]);
-            $addr = null;
-            if ($config['address'] ?? true) {
-                $addr = UserAddress::factory()->create([
-                    'user_id' => $buyer->id, 'receiver_name' => 'Khách thử', 'receiver_phone' => '0901234567',
-                    'province' => 'TP HCM', 'district' => 'Quận 5', 'ward' => 'Phường 4',
-                    'specific_address' => '12 Đường Mẫu', 'is_default' => true,
-                ]);
-            }
-            $cart = Cart::create(['user_id' => $buyer->id]);
-            $cases[$id] = ['email' => $buyer->email, 'seller' => $seller->email, 'address' => $addr?->id,
-                'cart' => $cart->id, 'variants' => [], 'rows' => []];
-            foreach (['A' => 100000, 'B' => 75000] as $code => $price) {
-                $product = Product::factory()->create(['shop_id' => $shop->id, 'name' => "SP_$code TC-$id"]);
-                $variant = ProductVariant::factory()->create([
-                    'product_id' => $product->id, 'variant_name' => "SP_$code", 'sku' => "$run-$id-$code",
-                    'price' => $price, 'stock_quantity' => $code === 'A' ? ($config['stock'] ?? 10) : 1,
-                ]);
-                $cases[$id]['variants'][$code] = $variant->id;
-                $cases[$id]['products'][$code] = $product->id;
-                if ($config[$code] ?? 0) {
-                    $cases[$id]['rows'][$code] = $cart->items()->create([
-                        'product_variant_id' => $variant->id, 'quantity' => $config[$code],
-                    ])->id;
-                }
-            }
-        }
+if (!$app->environment('testing') || $app->configurationIsCached()) {
+    throw new RuntimeException('Use APP_ENV=testing without a cached configuration.');
+}
 
-        return $cases;
-    });
-} elseif ($argv[1] === 'read') {
-    foreach ($input as $id => $case) {
-        $uid = DB::table('carts')->where('id', $case['cart'])->value('user_id');
-        $stock = $cart = [];
-        foreach ($case['variants'] as $code => $variant) {
-            $stock[$code] = DB::table('product_variants')->where('id', $variant)->value('stock_quantity');
-            $cart[$code] = DB::table('cart_items')->where('cart_id', $case['cart'])
-                ->where('product_variant_id', $variant)->pluck('quantity')->all();
-        }
-        $orders = DB::table('orders')->where('user_id', $uid)->orderBy('id')
-            ->get(['id', 'status', 'payment_status', 'payment_method', 'total_amount', 'user_address_id']);
-        foreach ($orders as $order) {
-            $order->items = DB::table('order_items')->where('order_id', $order->id)
-                ->get(['product_variant_id', 'quantity', 'unit_price']);
-        }
-        $out[$id] = ['cart' => $cart, 'stock' => $stock, 'orders' => $orders, 'addresses' =>
-            DB::table('user_addresses')->where('user_id', $uid)->get(['receiver_phone', 'specific_address'])];
+function ensureSeed(bool $valid, string $reason): void
+{
+    if (!$valid) {
+        throw new RuntimeException('FullTestDataSeeder: '.$reason);
     }
+}
+
+$input = json_decode(stream_get_contents(STDIN), true, flags: JSON_THROW_ON_ERROR);
+$action = $argv[1] ?? '';
+$buyer = DB::table('users')->where('email', 'khach3@shopmee.vn')->sole();
+$other = DB::table('users')->where('email', 'khach2@shopmee.vn')->sole();
+$uid = $buyer->id;
+$cartId = DB::table('carts')->where('user_id', $uid)->sole()->id;
+$orders = fn () => DB::table('orders')->where('user_id', $uid);
+$items = fn () => DB::table('cart_items')->where('cart_id', $cartId);
+$addresses = fn () => DB::table('user_addresses')->where('user_id', $uid);
+$otherOrders = fn () => DB::table('orders')->where('user_id', $other->id)->orderBy('id')->pluck('id')->all();
+
+if ($action === 'setup') {
+    // Không tạo thêm shop, tài khoản, địa chỉ hay SKU. Kiểm tra đúng dữ liệu gốc trước khi ghi.
+    ensureSeed(!$orders()->exists() && !$items()->exists(), 'khach3 must start with an empty cart and no orders.');
+    $address = $addresses()->sole();
+    $seller = DB::table('users')->where('email', 'seller1@shopmee.vn')->sole();
+    $out = [
+        'uid' => $uid, 'email' => $buyer->email, 'other' => $other->email, 'seller' => $seller->email,
+        'otherOrders' => $otherOrders(), 'cart' => $cartId, 'address' => $address->id,
+        'addressData' => (array) $address, 'rows' => [], 'variants' => [],
+    ];
+    ensureSeed(count($out['otherOrders']) === 2 && $address->is_default, 'unexpected order history or address.');
+    foreach (['A', 'B'] as $key) {
+        $expected = $input['catalog'][$key];
+        $variant = DB::table('product_variants')->where('sku', $expected['sku'])->sole();
+        $product = DB::table('products')->find($variant->product_id);
+        $owner = DB::table('shops')->where('id', $product->shop_id)->value('owner_id');
+        ensureSeed($owner === $seller->id && $product->status === 'active', 'wrong seller or product status.');
+        ensureSeed($variant->stock_quantity === $expected['stock'] && (float) $variant->price === (float) $expected['price'],
+            'unexpected stock or price for '.$variant->sku);
+        $out['variants'][$key] = $variant->id;
+        $out['products'][$key] = $product->id;
+        $out['names'][$key] = $product->name;
+        $out['stock'][$key] = $variant->stock_quantity;
+    }
+    DB::transaction(function () use ($input, $cartId, &$out) {
+        foreach ($out['variants'] as $key => $id) {
+            $qty = $input[$key] ?? 0;
+            if ($qty > 0) {
+                $out['rows'][$key] = DB::table('cart_items')->insertGetId([
+                    'cart_id' => $cartId, 'product_variant_id' => $id, 'quantity' => $qty,
+                ]);
+            }
+        }
+    });
 } else {
-    throw new RuntimeException('Use setup or read.');
+    ensureSeed($input['uid'] === $uid && $input['cart'] === $cartId, 'database identity changed.');
+    ensureSeed($addresses()->where('id', $input['address'])->exists(), 'missing seed address.');
+    if ($action === 'read') {
+        $cart = $stock = [];
+        foreach ($input['variants'] as $key => $id) {
+            $stock[$key] = DB::table('product_variants')->where('id', $id)->value('stock_quantity');
+            $cart[$key] = $items()->where('product_variant_id', $id)->pluck('quantity')->all();
+        }
+        $saved = $orders()->orderBy('id')->get(['id','status','payment_status','payment_method','total_amount','user_address_id']);
+        foreach ($saved as $order) {
+            $order->items = DB::table('order_items')->where('order_id', $order->id)
+                ->get(['product_variant_id','quantity','unit_price']);
+        }
+        $out = [
+            'cart' => $cart, 'cartLines' => $items()->count(), 'stock' => $stock, 'orders' => $saved,
+            'otherOrders' => $otherOrders(),
+            'baseAddressIntact' => (array) $addresses()->where('id', $input['address'])->first() === $input['addressData'],
+            'newAddresses' => $addresses()->where('id', '<>', $input['address'])->get(['receiver_phone','specific_address']),
+        ];
+    } elseif ($action === 'restore') {
+        // khach3 chưa có đơn hay dòng giỏ trước ca. Giữ nguyên 7 đơn và 4 địa chỉ gốc.
+        DB::transaction(function () use ($input, $orders, $items, $addresses) {
+            $ids = $orders()->pluck('id');
+            if ($ids->isNotEmpty()) {
+                DB::table('order_items')->whereIn('order_id', $ids)->delete();
+                $orders()->whereIn('id', $ids)->delete();
+            }
+            $items()->whereIn('product_variant_id', $input['variants'])->delete();
+            $addresses()->where('id', '<>', $input['address'])->delete();
+            foreach ($input['variants'] as $key => $id) {
+                DB::table('product_variants')->where('id', $id)->where('stock_quantity', '<>', $input['stock'][$key])
+                    ->update(['stock_quantity' => $input['stock'][$key]]);
+            }
+        });
+        $out = ['restored' => true];
+    } else {
+        throw new RuntimeException('Use setup, read or restore.');
+    }
 }
 echo json_encode($out, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);

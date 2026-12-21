@@ -81,6 +81,7 @@ jobs:
           composer install --no-interaction --prefer-dist
           php artisan key:generate --force
           php artisan migrate --force
+          php artisan db:seed --class=FullTestDataSeeder --force
       - name: Install frontend packages
         working-directory: shopmee-ui
         run: npm ci

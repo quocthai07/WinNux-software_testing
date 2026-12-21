@@ -1,28 +1,6 @@
 const {chromium, expect} = require('@playwright/test')
-const {execFileSync} = require('node:child_process')
 const path = require('node:path')
-const fixture = path.resolve(__dirname, '../../testing/long/r04-r05/fixture.php')
-const api = 'http://127.0.0.1:8080/api/v1'
-const db = (command, data) => JSON.parse(execFileSync('php', [fixture, command], {input: JSON.stringify(data), encoding: 'utf8'}))
-async function prepare(page, id, config) {
-  const rows = db('setup', {[id]: config})
-  const item = rows[id]
-  const login = await page.request.post(api+'/auth/login', {data:{email:item.email, password:'password'}})
-  expect(login.ok()).toBeTruthy()
-  const {data} = await login.json()
-  await page.addInitScript(({access_token, user}) => {
-    localStorage.setItem('access_token', access_token)
-    localStorage.setItem('user', JSON.stringify(user))
-  }, data)
-  await page.route('**/*', route => ['localhost','127.0.0.1'].includes(new URL(route.request().url()).hostname)
-      ? route.continue() : route.abort())
-  return {
-    item, state: () => db('read', rows)[id],
-    headers: {Authorization:'Bearer '+data.access_token}
-  }
-}
-
-
+const {openSeed}=require('./seed-browser.cjs')
 const fs = require('node:fs')
 const base = process.argv[2]
 if (!base) throw Error('Specify an output directory')
@@ -38,7 +16,8 @@ const launch=async()=>{
   const note=(event,values)=>log.push({time:new Date().toISOString(),event,values})
   const pause=ms=>page.waitForTimeout(ms)
   note('Điều lệ',record?'Tìm cách vượt giới hạn 99 trên giao diện khi tồn cho phép. Xác minh lại sau tải trang.':'Thử bỏ chọn B khi thanh toán và theo dõi B, tồn kho và số tiền khi hủy A.')
-  const {item,state}=await prepare(page,id,record?{stock:120}:{A:2,B:1})
+  const {item,state,restore}=await openSeed(page,record?46:73,record?{}:{A:2,B:1})
+  try {
   note('Trước thao tác',state())
   if(record){
     const video=page.video()
@@ -77,8 +56,8 @@ const launch=async()=>{
       await route.fulfill({response})
     })
     await page.goto('/cart')
-    await expect(page.locator('.final-price')).toHaveText(/275[.,]000/)
-    const row=page.locator('.cart-item-row').filter({hasText:'SP_B'})
+    await expect(page.locator('.final-price')).toHaveText(/690[.,]000/)
+    const row=page.locator('.cart-item-row').filter({hasText:item.names.B})
     if (process.env.SHOPMEE_SETTLE) await page.waitForLoadState('networkidle')
     const box=row.locator('input[type=checkbox]')
     await box.uncheck()
@@ -105,7 +84,8 @@ const launch=async()=>{
     await context.close()
   }
   fs.writeFileSync(out(id+'.json'),JSON.stringify(log,null,2)+'\n')
-  console.log(JSON.stringify(log))
+  console.log(id,log.filter(e=>e.event.includes('Tổng')||e.event.includes('Phản hồi')).map(e=>e.values))
+  } finally { restore() }
  }
  }finally{await browser.close()}
 }

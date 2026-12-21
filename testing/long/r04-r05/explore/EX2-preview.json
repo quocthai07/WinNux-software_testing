@@ -1,11 +1,11 @@
 [
   {
-    "time": "2026-12-21T11:32:25.631Z",
+    "time": "2026-12-21T12:54:02.623Z",
     "event": "Điều lệ",
     "values": "Thử bỏ chọn B khi thanh toán và theo dõi B, tồn kho và số tiền khi hủy A."
   },
   {
-    "time": "2026-12-21T11:32:26.414Z",
+    "time": "2026-12-21T12:54:03.359Z",
     "event": "Trước thao tác",
     "values": {
       "cart": {
@@ -16,58 +16,59 @@
           1
         ]
       },
+      "cartLines": 2,
       "stock": {
-        "A": 10,
+        "A": 120,
         "B": 1
       },
       "orders": [],
-      "addresses": [
-        {
-          "receiver_phone": "0901234567",
-          "specific_address": "12 Đường Mẫu"
-        }
-      ]
+      "otherOrders": [
+        4,
+        5
+      ],
+      "baseAddressIntact": true,
+      "newAddresses": []
     }
   },
   {
-    "time": "2026-12-21T11:32:27.280Z",
+    "time": "2026-12-21T12:54:04.071Z",
     "event": "GET /cart số 1",
     "values": 200
   },
   {
-    "time": "2026-12-21T11:32:27.511Z",
+    "time": "2026-12-21T12:54:04.429Z",
     "event": "Ô chọn B ngay sau thao tác",
     "values": false
   },
   {
-    "time": "2026-12-21T11:32:27.512Z",
+    "time": "2026-12-21T12:54:04.430Z",
     "event": "Tổng ngay sau thao tác",
-    "values": "200.000 ₫"
+    "values": "240.000 ₫"
   },
   {
-    "time": "2026-12-21T11:32:29.671Z",
+    "time": "2026-12-21T12:54:06.587Z",
     "event": "Ô chọn B sau khi chờ",
     "values": false
   },
   {
-    "time": "2026-12-21T11:32:29.672Z",
+    "time": "2026-12-21T12:54:06.589Z",
     "event": "Tổng tiền sau bỏ chọn B",
-    "values": "200.000 ₫"
+    "values": "240.000 ₫"
   },
   {
-    "time": "2026-12-21T11:32:29.728Z",
+    "time": "2026-12-21T12:54:06.648Z",
     "event": "Thân yêu cầu đặt đơn",
     "values": {
-      "user_address_id": 93,
+      "user_address_id": 4,
       "payment_method": "cash_on_delivery",
       "description": "",
       "cart_item_ids": [
-        96
+        99
       ]
     }
   },
   {
-    "time": "2026-12-21T11:32:30.427Z",
+    "time": "2026-12-21T12:54:07.138Z",
     "event": "Đã đặt COD",
     "values": {
       "cart": {
@@ -76,50 +77,51 @@
           1
         ]
       },
+      "cartLines": 1,
       "stock": {
-        "A": 8,
+        "A": 118,
         "B": 1
       },
       "orders": [
         {
-          "id": 30,
+          "id": 35,
           "status": "pending",
           "payment_status": "pending",
           "payment_method": "cash_on_delivery",
-          "total_amount": "200000.00",
-          "user_address_id": 93,
+          "total_amount": "240000.00",
+          "user_address_id": 4,
           "items": [
             {
-              "product_variant_id": 207,
+              "product_variant_id": 3,
               "quantity": 2,
-              "unit_price": "100000.00"
+              "unit_price": "120000.00"
             }
           ]
         }
       ],
-      "addresses": [
-        {
-          "receiver_phone": "0901234567",
-          "specific_address": "12 Đường Mẫu"
-        }
-      ]
+      "otherOrders": [
+        4,
+        5
+      ],
+      "baseAddressIntact": true,
+      "newAddresses": []
     }
   },
   {
-    "time": "2026-12-21T11:32:31.936Z",
+    "time": "2026-12-21T12:54:08.565Z",
     "event": "Hủy đơn",
     "values": 200
   },
   {
-    "time": "2026-12-21T11:32:34.160Z",
+    "time": "2026-12-21T12:54:10.800Z",
     "event": "GET /cart số 2",
     "values": 200
   },
   {
-    "time": "2026-12-21T11:32:34.588Z",
+    "time": "2026-12-21T12:54:11.274Z",
     "event": "Sau khi quay lại giỏ",
     "values": [
-      "75.000 ₫",
+      "450.000 ₫",
       {
         "cart": {
           "A": [],
@@ -127,33 +129,34 @@
             1
           ]
         },
+        "cartLines": 1,
         "stock": {
-          "A": 10,
+          "A": 120,
           "B": 1
         },
         "orders": [
           {
-            "id": 30,
+            "id": 35,
             "status": "cancelled",
             "payment_status": "pending",
             "payment_method": "cash_on_delivery",
-            "total_amount": "200000.00",
-            "user_address_id": 93,
+            "total_amount": "240000.00",
+            "user_address_id": 4,
             "items": [
               {
-                "product_variant_id": 207,
+                "product_variant_id": 3,
                 "quantity": 2,
-                "unit_price": "100000.00"
+                "unit_price": "120000.00"
               }
             ]
           }
         ],
-        "addresses": [
-          {
-            "receiver_phone": "0901234567",
-            "specific_address": "12 Đường Mẫu"
-          }
-        ]
+        "otherOrders": [
+          4,
+          5
+        ],
+        "baseAddressIntact": true,
+        "newAddresses": []
       }
     ]
   }

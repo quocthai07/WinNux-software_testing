@@ -1,33 +1,33 @@
 # [BUG-L02] Sổ địa chỉ chấp nhận số điện thoại sai độ dài hoặc có chữ
 
-**TC-061, TC-063, TC-064 / R05.1** · Severity **Medium** · Priority **P2** · New
+**TC-061, TC-063, TC-064 / R05.1** · Severity **Medium** · Priority **P2** · [Issue #6](https://github.com/quocthai07/WinNux-software_testing/issues/6)
 
-Kiểm thử ngày 21/12/2026 trên Windows, Laravel 12.62, PHP 8.2.12, MySQL 8.0.46, dữ liệu giả. Mã nguồn 4a11060. Đường dẫn API tương đối với /api/v1. Tái hiện 2/2 lần theo điều kiện đã nêu.
+Ngày 21/12/2026, Windows, Laravel 12.62, PHP 8.2.12, MySQL 8.0.46. Kiểm thử lại trên mã ứng dụng 479e9e7 với FullTestDataSeeder.php. Tái hiện 2/2 lần theo điều kiện đã nêu. Các đường dẫn API tương đối với /api/v1. Issue ban đầu lưu bằng chứng của lượt thử trước khi chuyển seed.
 
 ## Các bước tái hiện
 
-1. Đăng nhập tài khoản có sổ địa chỉ trống.
-2. POST /addresses/add lần lượt với 090123456, 09012345678 và 09012A4567 trên ba tài khoản thử.
-3. Đọc GET /addresses.
+1. Đăng nhập khach3, có 1 địa chỉ mặc định.
+2. POST /addresses/add theo địa chỉ gốc, thay SĐT bằng 090123456, 09012345678 hoặc 09012A4567 ở các ca độc lập.
+3. GET /addresses, đối chiếu MySQL.
 
 ## Kết quả mong đợi
 
-Từ chối cả ba giá trị. Chỉ lưu SĐT có đúng 10 chữ số.
+Từ chối từng giá trị sai, chỉ giữ địa chỉ gốc. SĐT hợp lệ phải có đúng 10 chữ số.
 
 ## Kết quả thực tế
 
-Cả ba lần trả HTTP 201. Đọc lại API và MySQL đều thấy SĐT sai đã lưu.
+Mỗi ca trả HTTP 201. Địa chỉ cũ còn nguyên và một địa chỉ mới chứa SĐT sai được lưu. Tổng 2 địa chỉ.
 
 ## Minh chứng
 
 ```text
-TC-061    090123456      HTTP 201    1 địa chỉ đã lưu
-TC-062    0901234567     HTTP 201    1 địa chỉ hợp lệ (đối chứng)
-TC-063    09012345678    HTTP 201    1 địa chỉ đã lưu
-TC-064    09012A4567     HTTP 201    1 địa chỉ đã lưu
+TC-061    090123456      HTTP 201    2 địa chỉ sau khi thêm
+TC-062    0901234567     HTTP 201    2 địa chỉ, số mới hợp lệ (đối chứng)
+TC-063    09012345678    HTTP 201    2 địa chỉ sau khi thêm
+TC-064    09012A4567     HTTP 201    2 địa chỉ sau khi thêm
 ```
 
-Giữ nguyên các trường còn lại như mẫu trong `cases.mjs` với địa chỉ 12 Đường Mẫu, Phường 4, Quận 5, TP HCM. Đối chiếu SĐT bằng chuỗi để giữ số 0 đầu.
+Địa chỉ gốc của khach3 tại 100 Võ Văn Ngân được giữ nguyên trong cả bốn ca. Chỉ thay SĐT khi thêm địa chỉ mới.
 
 Tra mã ca trong [lượt đầu](results.json) và [lượt lặp](results-repeat.json). Phần `log` ghi phản hồi HTTP. Phần `database` ghi dữ liệu sau thao tác.
 
