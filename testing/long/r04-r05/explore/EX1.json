@@ -1,46 +1,47 @@
 [
   {
-    "time": "2026-12-21T11:26:50.103Z",
+    "time": "2026-12-21T12:53:08.595Z",
     "event": "Điều lệ",
     "values": "Tìm cách vượt giới hạn 99 trên giao diện khi tồn cho phép. Xác minh lại sau tải trang."
   },
   {
-    "time": "2026-12-21T11:26:51.051Z",
+    "time": "2026-12-21T12:53:09.395Z",
     "event": "Trước thao tác",
     "values": {
       "cart": {
         "A": [],
         "B": []
       },
+      "cartLines": 0,
       "stock": {
         "A": 120,
         "B": 1
       },
       "orders": [],
-      "addresses": [
-        {
-          "receiver_phone": "0901234567",
-          "specific_address": "12 Đường Mẫu"
-        }
-      ]
+      "otherOrders": [
+        4,
+        5
+      ],
+      "baseAddressIntact": true,
+      "newAddresses": []
     }
   },
   {
-    "time": "2026-12-21T11:26:57.193Z",
+    "time": "2026-12-21T12:53:15.463Z",
     "event": "Bấm tăng từ 99",
     "values": "100"
   },
   {
-    "time": "2026-12-21T11:27:00.654Z",
+    "time": "2026-12-21T12:53:18.939Z",
     "event": "Phản hồi thêm giỏ",
     "values": 200
   },
   {
-    "time": "2026-12-21T11:27:07.698Z",
+    "time": "2026-12-21T12:53:26.081Z",
     "event": "Giỏ sau tải lại",
     "values": [
       "100",
-      "10.000.000 ₫",
+      "12.000.000 ₫",
       {
         "cart": {
           "A": [
@@ -48,17 +49,18 @@
           ],
           "B": []
         },
+        "cartLines": 1,
         "stock": {
           "A": 120,
           "B": 1
         },
         "orders": [],
-        "addresses": [
-          {
-            "receiver_phone": "0901234567",
-            "specific_address": "12 Đường Mẫu"
-          }
-        ]
+        "otherOrders": [
+          4,
+          5
+        ],
+        "baseAddressIntact": true,
+        "newAddresses": []
       }
     ]
   }

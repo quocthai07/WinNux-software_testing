@@ -1,28 +1,51 @@
-# ShopMee · R04 và R05 · Nguyễn Hoàng Long
+# ShopMee · Kiểm thử R04 và R05 từ FullTestDataSeeder
 
-## Kết quả ngày 21/12/2026
+Nguyễn Hoàng Long · TV3 · 21/12/2026
 
-Hai lượt chạy TC-041 đến TC-080 với dữ liệu độc lập cho cùng 35 ca đạt và 5 ca không đạt. R04 đạt 19/20, R05 đạt 16/20. Kết quả dưới đây do công cụ thu qua API Laravel và MySQL. Các bước trong Excel dùng để thực hiện lại thủ công. Năm kịch bản Playwright kiểm tra thêm giao diện. Các ca tự động chưa thay thế việc xác nhận thủ công theo yêu cầu của nhóm.
+Hai lượt độc lập của TC-041 đến TC-080 cho cùng 35 ca đạt và 5 ca không đạt. R04 đạt 19/20 và R05 đạt 16/20. Các ca trong Excel có bước tái hiện, kết quả thu tự động qua API và MySQL. Bộ Playwright đạt 5/5 trên Chrome và 5/5 trên Chromium. Các lượt này không xác nhận việc người kiểm thử tự thao tác bằng tay.
 
-| Mã | Ca và yêu cầu | Mức độ | Minh chứng |
-| --- | --- | --- | --- |
-| [BUG-L01](BUG-L01.md) | TC-046, R04.1 | High, P1 | Nhận 100 A khi tồn 120. [Giỏ sau tải lại](explore/EX1.png) |
-| [BUG-L02](BUG-L02.md) | TC-061, 063, 064, R05.1 | Medium, P2 | Lưu số điện thoại sai. [Nhật ký lần hai](results-repeat.json) |
-| [BUG-L03](BUG-L03.md) | TC-080, R05.4 | High, P1 | Ghi đã thanh toán khi bỏ qua các bước giao hàng. Chờ xác nhận C03. |
-| [BUG-L04](BUG-L04.md) | EX2, R05.2 | High, P2 | Dòng B được chọn lại trong Vite dev khi phản hồi đến trễ. [Trước](explore/EX2-truoc.png) và [sau](explore/EX2-sau.png) |
+## Dữ liệu đầu vào
 
-TC-073 kiểm tra API khi chỉ truyền mã dòng A và đạt. EX2 là phát hiện bổ sung ở giao diện. Hai lần lặp có độ trễ 1,4 giây đều ghi đơn 275.000 đ. Khi chờ tải xong hoặc dùng Vite preview, đơn đúng 200.000 đ. Xem các nhật ký [lượt 1](explore/EX2-lag1.json), [lượt 2](explore/EX2-lag2.json), [đối chứng](explore/EX2-control.json), [bản build](explore/EX2-preview.json). Chưa có kết quả kiểm tra sau sửa.
+[FullTestDataSeeder.php](../../../Shopmee/database/seeders/FullTestDataSeeder.php) tạo 6 tài khoản, 12 sản phẩm, 18 biến thể, 7 đơn và 4 địa chỉ. Bộ kiểm thử dùng email và SKU để truy vấn ID thật. Trước mỗi ca, [fixture.php](fixture.php) kiểm tra trạng thái gốc của khach3, 2 đơn của khach2, quyền của seller1, đơn giá và tồn kho trong MySQL. Bản ghi giỏ tạm được chuẩn bị theo tiền điều kiện. Sau khi đọc kết quả, bộ chạy xóa các dòng và đơn thử của khach3, giữ địa chỉ gốc, hoàn nguyên tồn kho. Chạy tuần tự trên database tạm dành riêng cho bộ này vì các ca dùng chung khach3. Không chạy đồng thời với bộ khác.
 
-## Dữ liệu và bằng chứng
+| Vai trò | SKU trong seeder | Đơn giá | Tồn ban đầu | Ca áp dụng |
+|---|---|---:|---:|---|
+| A mặc định, cáp sạc | CAP-100W-2M | 120.000 đ | 120 | Biên 99, giỏ, đơn hàng |
+| A tồn thấp, tai nghe trắng | TN-PRO-TRANG | 590.000 đ | 5 | TC-047, 051, 052, 054 |
+| A hết hàng, pin xám | SDP-20K-XAM | 450.000 đ | 0 | TC-048 |
+| B, pin đen | SDP-20K-DEN | 450.000 đ | 1 | Giỏ hai dòng, TC-070 và 072 |
 
-- [Danh mục và kết quả mong đợi](cases.mjs), [bộ chạy](run.mjs), [dữ liệu thử](fixture.php), [lần đầu](results.json), [lặp lại](results-repeat.json). Trường `checks` chứa các phép so sánh với kỳ vọng. Lượt lặp ghi thêm trạng thái thanh toán trong dữ liệu đơn.
-- [Biên địa chỉ](address-bva.json) kiểm tra thêm độ dài 0, 1, 2, 254, 255, 256 và một dấu cách. Trần 255 theo mã nguồn. Các phép đo này nằm ngoài 40 ca.
-- [Kịch bản Playwright](../../../tests/e2e/long-r04-r05.spec.js). [Chrome](playwright.txt) và [Chromium](playwright-chromium.txt) cùng đạt 5/5. PW-06 thêm một A, PW-07 tăng số lượng, PW-08 xóa dòng cuối, PW-09 đặt COD, PW-10 hủy khi chờ xác nhận. Ảnh tương ứng từ [PW-06](PW-06.png), [PW-07](PW-07.png), [PW-08](PW-08.png), [PW-09](PW-09.png) đến [PW-10](PW-10.png). Ảnh sản phẩm ngoài máy bị chặn có chủ ý để giữ phiên thử cục bộ.
-- Bộ 40 ca chạy trên 4a11060. Nhánh tích hợp dựa trên 2e3492d có cùng mã ứng dụng. Không thay đổi bộ kiểm thử PHPUnit của nhóm.
+- TC-061 đến 066 thay từng trường trên bản sao địa chỉ của khach3. Luôn đối chiếu địa chỉ mặc định gốc và số bản ghi mới.
+- TC-070 chuẩn bị giỏ có hai pin khi kho chỉ còn một để kiểm tra bước đặt hàng. TC-071 bỏ mã địa chỉ trong yêu cầu dù người mua có địa chỉ.
+- TC-075 kiểm tra khach2 vẫn thấy đúng hai đơn của mình và không thể đọc đơn của khach3. TC-076 kiểm tra tồn cáp từ 120 xuống 118 rồi về 120 sau khi hủy, kể cả khi gửi lại yêu cầu.
+- [cases.mjs](cases.mjs) xác định ca, [seed.cjs](seed.cjs) quy định giá và mức tồn cần có để đối chiếu đầu vào. [run.mjs](run.mjs) kiểm tra phản hồi, giỏ, hai kho hàng, đơn, chi tiết và địa chỉ. Nếu giá hay tồn gốc đổi, bộ chạy dừng để tránh kết luận trên dữ liệu sai. Các lượt trước khi chuyển seed có trong commit `479e9e7`.
+
+## Minh chứng
+
+| Báo cáo | Ca | Quan sát trên dữ liệu nhóm |
+|---|---|---|
+| [BUG-L01](BUG-L01.md) | TC-046 | 100 cáp vẫn được lưu, tổng 12.000.000 đ |
+| [BUG-L02](BUG-L02.md) | TC-061, 063, 064 | Mỗi ca thêm được một địa chỉ có SĐT sai |
+| [BUG-L03](BUG-L03.md) | TC-080 | Đơn COD 240.000 đ chuyển từ pending thẳng sang delivered và paid. Cần chốt C03 |
+| [BUG-L04](BUG-L04.md) | EX2 | Vite dev tự chọn lại pin khi phản hồi đến muộn. TC-073 qua API vẫn đạt |
+
+[Lượt đầu](results.json) và [lượt lặp](results-repeat.json) lưu cùng tiêu chí, phản hồi HTTP, dữ liệu MySQL và các phép so sánh. [Biên địa chỉ](address-bva.json) và [các phiên thăm dò](explore/) nằm ngoài 40 ca. EX2 có hai lượt trễ, một lượt đợi tải xong và một lượt trên Vite preview.
+
+[Kịch bản Playwright](../../../tests/e2e/long-r04-r05.spec.js) dùng cùng điều kiện với các ca API. [Chrome](playwright.txt) đạt 5/5 trong 18,0 giây và [Chromium](playwright-chromium.txt) đạt 5/5 trong 16,8 giây.
+
+| Playwright | Ca | Ảnh và tiêu chí |
+|---|---|---|
+| PW-06 | TC-042 | [Thêm 1 cáp, tổng 120.000 đ](PW-06.png) |
+| PW-07 | TC-055 | [Tăng từ 2 lên 3 cáp, giữ 1 pin, tổng từ 690.000 lên 810.000 đ](PW-07.png) |
+| PW-08 | TC-059 | [Xóa dòng cáp cuối và kiểm tra giỏ trống](PW-08.png) |
+| PW-09 | TC-067 | [COD 690.000 đ, hai dòng, tồn cáp và pin là 118 và 0](PW-09.png) |
+| PW-10 | TC-076 | [Hủy đơn, yêu cầu hủy lần hai bị từ chối, tồn cáp về 120](PW-10.png) |
+
+Một số ảnh sản phẩm không hiển thị vì đường dẫn trong seeder chưa có tệp JPG tương ứng trong bản Git. Ảnh chụp giữ nguyên giao diện quan sát được.
 
 ## Chạy lại trong PowerShell
 
-Cần Docker, PHP 8.2 có pdo_mysql, Composer, Node.js 22 và npm. Dùng ba cửa sổ ở thư mục gốc kho. Chỉ sử dụng cơ sở dữ liệu tạm. Giữ tệp .env hiện tại nếu đã có. Trước tiên kiểm tra các cổng 8080, 5173 và 13306 đang trống.
+Cần Docker, PHP 8.2 có pdo_mysql, Composer, Node.js 22 và npm. Dùng ba cửa sổ ở thư mục gốc kho. Chỉ sử dụng cơ sở dữ liệu tạm. Giữ tệp .env hiện tại nếu đã có. Trước tiên kiểm tra các cổng 8080, 5173 và 13307 đang trống.
 
 **Chuẩn bị một lần**
 
@@ -35,14 +58,15 @@ npm.cmd ci --prefix tests/e2e
 node tests/e2e/node_modules/@playwright/test/cli.js install chromium ffmpeg
 ```
 
-**Cửa sổ 1** khởi động MySQL và API. Đợi lệnh kiểm tra in `mysqld is alive` rồi chạy migrate. Cơ sở dữ liệu nằm trong bộ nhớ. Dừng container sẽ xóa dữ liệu thử.
+**Cửa sổ 1** khởi động MySQL và API. Nếu lệnh docker run thất bại, dừng tại đó. Chờ đến khi mysqladmin trả về `mysqld is alive` mới chạy migrate và seed. Chỉ chạy FullTestDataSeeder một lần trên database thử mới. Không nạp chồng lên SQL của Docker Compose. Cơ sở dữ liệu nằm trong bộ nhớ. Dừng container sẽ xóa dữ liệu thử.
 
 ```powershell
-docker run -d --rm --name shopmee-long-replay --tmpfs /var/lib/mysql:rw -p 127.0.0.1:13306:3306 -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=shopmee_long_tc_1221 mysql:8.0
+docker run -d --rm --name shopmee-long-replay --tmpfs /var/lib/mysql:rw -p 127.0.0.1:13307:3306 -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=shopmee_long_tc_full1221 mysql:8.0
 docker exec shopmee-long-replay mysqladmin ping -h 127.0.0.1
 . ./testing/long/r04-r05/env.ps1
 Set-Location Shopmee
 php artisan migrate
+php artisan db:seed --class=FullTestDataSeeder
 php -S 127.0.0.1:8080 -t public
 ```
 

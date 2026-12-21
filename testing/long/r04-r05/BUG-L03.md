@@ -1,31 +1,31 @@
 # [BUG-L03] Shop chuyển đơn COD từ chờ xác nhận thẳng sang đã giao và đã thanh toán
 
-**TC-080 / R05.4** · Severity **High** · Priority **P1** · New
+**TC-080 / R05.4** · Severity **High** · Priority **P1** · [Issue #7](https://github.com/quocthai07/WinNux-software_testing/issues/7)
 
-Kiểm thử ngày 21/12/2026 trên Windows, Laravel 12.62, PHP 8.2.12, MySQL 8.0.46, dữ liệu giả. Mã nguồn 4a11060. Đường dẫn API tương đối với /api/v1. Tái hiện 2/2 lần theo điều kiện đã nêu.
+Ngày 21/12/2026, Windows, Laravel 12.62, PHP 8.2.12, MySQL 8.0.46. Kiểm thử lại trên mã ứng dụng 479e9e7 với FullTestDataSeeder.php. Tái hiện 2/2 lần theo điều kiện đã nêu. Các đường dẫn API tương đối với /api/v1. Issue ban đầu lưu bằng chứng của lượt thử trước khi chuyển seed.
 
 ## Các bước tái hiện
 
-1. Đặt COD 2 A giá 200.000 đ.
-2. Shop sở hữu sản phẩm gửi PATCH /seller/orders/{id} với status=delivered khi đơn pending.
-3. KH_A đọc lại trạng thái đơn.
+1. khach3 đặt COD 2 CAP-100W-2M, tổng 240.000 đ.
+2. seller1 gửi PATCH /seller/orders/{id} với status=delivered khi đơn còn pending.
+3. khach3 xem đơn. Kiểm tra MySQL.
 
 ## Kết quả mong đợi
 
-Theo luồng mục 4 kế hoạch, phải xác nhận rồi giao hàng. Không ghi nhận thanh toán khi bỏ qua các bước.
+Theo luồng dự kiến tại Mục 4, phải xác nhận rồi giao hàng. Giữ pending và chưa thanh toán. Chờ nhóm chốt C03.
 
 ## Kết quả thực tế
 
-HTTP 200. Đơn chuyển sang delivered và payment_status thành paid. Tồn A = 8.
+HTTP 200. Đơn chuyển thẳng sang delivered, payment_status = paid. Tồn cáp còn 118.
 
 ## Minh chứng
 
 ```text
 TC-080    pending → PATCH status=delivered    HTTP 200
-MySQL    status=delivered    payment_status=paid    stock A=8
+MySQL    status=delivered    payment_status=paid    stock CAP-100W-2M=118
 ```
 
-Mốc đối chiếu là luồng tại Mục 4 của kế hoạch nháp và R05.4 trong RTM. Nhờ Thái và Sơn xác nhận C03 về việc cấm bỏ qua bước. Chưa có giao dịch tiền thật. TC-079 bao phủ luồng đi đủ các bước.
+Đối chiếu với luồng dự kiến tại Mục 4 của kế hoạch nháp và R05.4 trong RTM. Thái và Sơn cần xác nhận quy tắc C03. Không có giao dịch tiền thật. TC-079 kiểm tra luồng đủ các bước.
 
 Tra mã ca trong [lượt đầu](results.json) và [lượt lặp](results-repeat.json). Phần `log` ghi phản hồi HTTP. Phần `database` ghi dữ liệu sau thao tác.
 
