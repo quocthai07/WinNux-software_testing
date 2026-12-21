@@ -1,0 +1,3246 @@
+{
+  "stamp": "2026-12-21T11:17:40.226Z",
+  "finished": "2026-12-21T11:18:06.653Z",
+  "cases": [
+    {
+      "id": "TC-041",
+      "req": "R04.1",
+      "method": "BVA",
+      "title": "Từ chối số lượng bằng 0",
+      "priority": "P1",
+      "setup": {
+        "A": 0,
+        "B": 0,
+        "stock": 10
+      },
+      "data": "ID biến thể A, quantity = 0",
+      "steps": "1. Gửi POST /cart/add với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Từ chối. Giỏ rỗng, tổng 0 đ. Tồn không đổi.",
+      "op": "add",
+      "q": 0,
+      "sku": "A",
+      "a": 0,
+      "b": 0,
+      "http": 422,
+      "pre": "KH_A đăng nhập. Giỏ rỗng. Tồn A = 10.",
+      "actual": "HTTP 422. Giỏ rỗng, 0 đ. Số lượng 0. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/cart/add",
+          "status": 422,
+          "message": "Số lượng mua tối thiểu phải từ 1 sản phẩm.",
+          "fields": [
+            "quantity"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-042",
+      "req": "R04.1",
+      "method": "BVA",
+      "title": "Thêm số lượng tối thiểu",
+      "priority": "P1",
+      "setup": {
+        "A": 0,
+        "B": 0,
+        "stock": 10
+      },
+      "data": "ID biến thể A, quantity = 1",
+      "steps": "1. Gửi POST /cart/add với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Chấp nhận. Giỏ 1 A, tổng 100.000 đ. Tồn không đổi.",
+      "op": "add",
+      "q": 1,
+      "sku": "A",
+      "a": 1,
+      "b": 0,
+      "http": 200,
+      "pre": "KH_A đăng nhập. Giỏ rỗng. Tồn A = 10.",
+      "actual": "HTTP 200. Giỏ 1 A, 100.000 đ. Số lượng 1. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        1,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/cart/add",
+          "status": 200,
+          "message": "Đã thêm sản phẩm vào giỏ hàng thành công!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [
+            1
+          ],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-043",
+      "req": "R04.1",
+      "method": "BVA",
+      "title": "Thêm hai sản phẩm",
+      "priority": "P1",
+      "setup": {
+        "A": 0,
+        "B": 0,
+        "stock": 10
+      },
+      "data": "ID biến thể A, quantity = 2",
+      "steps": "1. Gửi POST /cart/add với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Chấp nhận. Giỏ 2 A, tổng 200.000 đ. Tồn không đổi.",
+      "op": "add",
+      "q": 2,
+      "sku": "A",
+      "a": 2,
+      "b": 0,
+      "http": 200,
+      "pre": "KH_A đăng nhập. Giỏ rỗng. Tồn A = 10.",
+      "actual": "HTTP 200. Giỏ 2 A, 200.000 đ. Số lượng 2. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        2,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/cart/add",
+          "status": 200,
+          "message": "Đã thêm sản phẩm vào giỏ hàng thành công!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [
+            2
+          ],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-044",
+      "req": "R04.1",
+      "method": "BVA",
+      "title": "Thêm ngay dưới giới hạn 99",
+      "priority": "P1",
+      "setup": {
+        "A": 0,
+        "B": 0,
+        "stock": 120
+      },
+      "data": "ID biến thể A, quantity = 98",
+      "steps": "1. Gửi POST /cart/add với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Chấp nhận. Giỏ 98 A, tổng 9.800.000 đ. Tồn không đổi.",
+      "op": "add",
+      "q": 98,
+      "sku": "A",
+      "a": 98,
+      "b": 0,
+      "http": 200,
+      "pre": "KH_A đăng nhập. Giỏ rỗng. Tồn A = 120.",
+      "actual": "HTTP 200. Giỏ 98 A, 9.800.000 đ. Số lượng 98. Tồn A/B = 120/1.",
+      "ok": true,
+      "expectedStock": [
+        120,
+        1
+      ],
+      "wantedCart": [
+        98,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/cart/add",
+          "status": 200,
+          "message": "Đã thêm sản phẩm vào giỏ hàng thành công!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [
+            98
+          ],
+          "B": []
+        },
+        "stock": {
+          "A": 120,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-045",
+      "req": "R04.1",
+      "method": "BVA",
+      "title": "Thêm đúng giới hạn 99",
+      "priority": "P1",
+      "setup": {
+        "A": 0,
+        "B": 0,
+        "stock": 120
+      },
+      "data": "ID biến thể A, quantity = 99",
+      "steps": "1. Gửi POST /cart/add với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Chấp nhận. Giỏ 99 A, tổng 9.900.000 đ. Tồn không đổi.",
+      "op": "add",
+      "q": 99,
+      "sku": "A",
+      "a": 99,
+      "b": 0,
+      "http": 200,
+      "pre": "KH_A đăng nhập. Giỏ rỗng. Tồn A = 120.",
+      "actual": "HTTP 200. Giỏ 99 A, 9.900.000 đ. Số lượng 99. Tồn A/B = 120/1.",
+      "ok": true,
+      "expectedStock": [
+        120,
+        1
+      ],
+      "wantedCart": [
+        99,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/cart/add",
+          "status": 200,
+          "message": "Đã thêm sản phẩm vào giỏ hàng thành công!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [
+            99
+          ],
+          "B": []
+        },
+        "stock": {
+          "A": 120,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-046",
+      "req": "R04.1",
+      "method": "BVA",
+      "title": "Từ chối 100 dù còn đủ tồn",
+      "priority": "P1",
+      "setup": {
+        "A": 0,
+        "B": 0,
+        "stock": 120
+      },
+      "data": "ID biến thể A, quantity = 100",
+      "steps": "1. Gửi POST /cart/add với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Từ chối. Giỏ rỗng, tổng 0 đ. Tồn không đổi.",
+      "op": "add",
+      "q": 100,
+      "sku": "A",
+      "a": 0,
+      "b": 0,
+      "http": 422,
+      "pre": "KH_A đăng nhập. Giỏ rỗng. Tồn A = 120.",
+      "actual": "HTTP 200. Giỏ 100 A, 10.000.000 đ. Số lượng 100. Tồn A/B = 120/1.",
+      "ok": false,
+      "expectedStock": [
+        120,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/cart/add",
+          "status": 200,
+          "message": "Đã thêm sản phẩm vào giỏ hàng thành công!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": false,
+        "checkCart": false,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Fail",
+      "database": {
+        "cart": {
+          "A": [
+            100
+          ],
+          "B": []
+        },
+        "stock": {
+          "A": 120,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-047",
+      "req": "R04.1",
+      "method": "BVA",
+      "title": "Từ chối vượt tồn một đơn vị",
+      "priority": "P1",
+      "setup": {
+        "A": 0,
+        "B": 0,
+        "stock": 10
+      },
+      "data": "ID biến thể A, quantity = 11",
+      "steps": "1. Gửi POST /cart/add với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Từ chối. Giỏ rỗng, tổng 0 đ. Tồn không đổi.",
+      "op": "add",
+      "q": 11,
+      "sku": "A",
+      "a": 0,
+      "b": 0,
+      "http": 400,
+      "pre": "KH_A đăng nhập. Giỏ rỗng. Tồn A = 10.",
+      "actual": "HTTP 400. Giỏ rỗng, 0 đ. Số lượng 0. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/cart/add",
+          "status": 400,
+          "message": "Sản phẩm này chỉ còn 10 cái trong kho, không đủ đáp ứng.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-048",
+      "req": "R04.1",
+      "method": "BVA",
+      "title": "Từ chối sản phẩm hết hàng",
+      "priority": "P1",
+      "setup": {
+        "A": 0,
+        "B": 0,
+        "stock": 0
+      },
+      "data": "ID biến thể A, quantity = 1",
+      "steps": "1. Gửi POST /cart/add với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Từ chối. Giỏ rỗng, tổng 0 đ. Tồn không đổi.",
+      "op": "add",
+      "q": 1,
+      "sku": "A",
+      "a": 0,
+      "b": 0,
+      "http": 400,
+      "pre": "KH_A đăng nhập. Giỏ rỗng. Tồn A = 0.",
+      "actual": "HTTP 400. Giỏ rỗng, 0 đ. Số lượng 0. Tồn A/B = 0/1.",
+      "ok": true,
+      "expectedStock": [
+        0,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/cart/add",
+          "status": 400,
+          "message": "Sản phẩm này chỉ còn 0 cái trong kho, không đủ đáp ứng.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 0,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-049",
+      "req": "R04.1",
+      "method": "EP",
+      "title": "Từ chối số thập phân",
+      "priority": "P1",
+      "setup": {
+        "A": 0,
+        "B": 0,
+        "stock": 10
+      },
+      "data": "ID biến thể A, quantity = 1.5",
+      "steps": "1. Gửi POST /cart/add với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Từ chối. Giỏ rỗng, tổng 0 đ. Tồn không đổi.",
+      "op": "add",
+      "q": 1.5,
+      "sku": "A",
+      "a": 0,
+      "b": 0,
+      "http": 422,
+      "pre": "KH_A đăng nhập. Giỏ rỗng. Tồn A = 10.",
+      "actual": "HTTP 422. Giỏ rỗng, 0 đ. Số lượng 0. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/cart/add",
+          "status": 422,
+          "message": "The quantity field must be an integer.",
+          "fields": [
+            "quantity"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-050",
+      "req": "R04.1",
+      "method": "EP",
+      "title": "Từ chối số âm",
+      "priority": "P1",
+      "setup": {
+        "A": 0,
+        "B": 0,
+        "stock": 10
+      },
+      "data": "ID biến thể A, quantity = -1",
+      "steps": "1. Gửi POST /cart/add với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Từ chối. Giỏ rỗng, tổng 0 đ. Tồn không đổi.",
+      "op": "add",
+      "q": -1,
+      "sku": "A",
+      "a": 0,
+      "b": 0,
+      "http": 422,
+      "pre": "KH_A đăng nhập. Giỏ rỗng. Tồn A = 10.",
+      "actual": "HTTP 422. Giỏ rỗng, 0 đ. Số lượng 0. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/cart/add",
+          "status": 422,
+          "message": "Số lượng mua tối thiểu phải từ 1 sản phẩm.",
+          "fields": [
+            "quantity"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-051",
+      "req": "R04.2",
+      "method": "BVA",
+      "title": "Cộng dồn vừa đủ tồn",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 0,
+        "stock": 10
+      },
+      "data": "ID biến thể A, quantity = 8",
+      "steps": "1. Gửi POST /cart/add với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Chấp nhận. Giỏ 10 A, tổng 1.000.000 đ. Tồn không đổi.",
+      "op": "add",
+      "q": 8,
+      "sku": "A",
+      "a": 10,
+      "b": 0,
+      "http": 200,
+      "pre": "KH_A đăng nhập. Giỏ 2 A. Tồn A = 10.",
+      "actual": "HTTP 200. Giỏ 10 A, 1.000.000 đ. Số lượng 10. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        10,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/cart/add",
+          "status": 200,
+          "message": "Đã thêm sản phẩm vào giỏ hàng thành công!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [
+            10
+          ],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-052",
+      "req": "R04.2",
+      "method": "BVA",
+      "title": "Chặn cộng dồn vượt tồn",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 0,
+        "stock": 10
+      },
+      "data": "ID biến thể A, quantity = 9",
+      "steps": "1. Gửi POST /cart/add với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Từ chối. Giỏ 2 A, tổng 200.000 đ. Tồn không đổi.",
+      "op": "add",
+      "q": 9,
+      "sku": "A",
+      "a": 2,
+      "b": 0,
+      "http": 400,
+      "pre": "KH_A đăng nhập. Giỏ 2 A. Tồn A = 10.",
+      "actual": "HTTP 400. Giỏ 2 A, 200.000 đ. Số lượng 2. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        2,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/cart/add",
+          "status": 400,
+          "message": "Tổng số lượng trong giỏ hàng (11) vượt quá số lượng kho hiện có.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [
+            2
+          ],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-053",
+      "req": "R04.2",
+      "method": "BVA",
+      "title": "Đổi số lượng về 0",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 0,
+        "stock": 10
+      },
+      "data": "ID dòng A, quantity = 0",
+      "steps": "1. Gửi PUT /cart/update với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Từ chối. Giỏ 2 A, tổng 200.000 đ. Tồn không đổi.",
+      "op": "update",
+      "q": 0,
+      "sku": "A",
+      "a": 2,
+      "b": 0,
+      "http": 422,
+      "pre": "KH_A đăng nhập. Giỏ 2 A. Tồn A = 10.",
+      "actual": "HTTP 422. Giỏ 2 A, 200.000 đ. Số lượng 2. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        2,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "PUT",
+          "path": "/cart/update",
+          "status": 422,
+          "message": "Số lượng sản phẩm tối thiểu là 1.",
+          "fields": [
+            "quantity"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [
+            2
+          ],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-054",
+      "req": "R04.2",
+      "method": "BVA",
+      "title": "Đổi số lượng vượt tồn",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 0,
+        "stock": 10
+      },
+      "data": "ID dòng A, quantity = 11",
+      "steps": "1. Gửi PUT /cart/update với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Từ chối. Giỏ 2 A, tổng 200.000 đ. Tồn không đổi.",
+      "op": "update",
+      "q": 11,
+      "sku": "A",
+      "a": 2,
+      "b": 0,
+      "http": 400,
+      "pre": "KH_A đăng nhập. Giỏ 2 A. Tồn A = 10.",
+      "actual": "HTTP 400. Giỏ 2 A, 200.000 đ. Số lượng 2. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        2,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "PUT",
+          "path": "/cart/update",
+          "status": 400,
+          "message": "Sản phẩm này chỉ còn 10 cái trong kho, không đủ đáp ứng.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [
+            2
+          ],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-055",
+      "req": "R04.2",
+      "method": "EP",
+      "title": "Tăng số lượng và tính lại tổng",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 1,
+        "stock": 10
+      },
+      "data": "ID dòng A, quantity = 3",
+      "steps": "1. Gửi PUT /cart/update với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Chấp nhận. Giỏ 3 A + 1 B, tổng 375.000 đ. Tồn không đổi.",
+      "op": "update",
+      "q": 3,
+      "sku": "A",
+      "a": 3,
+      "b": 1,
+      "http": 200,
+      "pre": "KH_A đăng nhập. Giỏ 2 A + 1 B. Tồn A = 10, B = 1.",
+      "actual": "HTTP 200. Giỏ 3 A + 1 B, 375.000 đ. Số lượng 4. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        3,
+        1
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "PUT",
+          "path": "/cart/update",
+          "status": 200,
+          "message": "Đã cập nhật số lượng sản phẩm thành công!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [
+            3
+          ],
+          "B": [
+            1
+          ]
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-056",
+      "req": "R04.2",
+      "method": "BVA",
+      "title": "Giảm số lượng về 1",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 1,
+        "stock": 10
+      },
+      "data": "ID dòng A, quantity = 1",
+      "steps": "1. Gửi PUT /cart/update với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Chấp nhận. Giỏ 1 A + 1 B, tổng 175.000 đ. Tồn không đổi.",
+      "op": "update",
+      "q": 1,
+      "sku": "A",
+      "a": 1,
+      "b": 1,
+      "http": 200,
+      "pre": "KH_A đăng nhập. Giỏ 2 A + 1 B. Tồn A = 10, B = 1.",
+      "actual": "HTTP 200. Giỏ 1 A + 1 B, 175.000 đ. Số lượng 2. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        1,
+        1
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "PUT",
+          "path": "/cart/update",
+          "status": 200,
+          "message": "Đã cập nhật số lượng sản phẩm thành công!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [
+            1
+          ],
+          "B": [
+            1
+          ]
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-057",
+      "req": "R04.2",
+      "method": "EP",
+      "title": "Cộng tiền hai biến thể khác nhau",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 0,
+        "stock": 10
+      },
+      "data": "ID biến thể B, quantity = 1",
+      "steps": "1. Gửi POST /cart/add với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Chấp nhận. Giỏ 2 A + 1 B, tổng 275.000 đ. Tồn không đổi.",
+      "op": "addB",
+      "q": 1,
+      "sku": "B",
+      "a": 2,
+      "b": 1,
+      "http": 200,
+      "pre": "KH_A đăng nhập. Giỏ 2 A. Tồn A = 10, B = 1.",
+      "actual": "HTTP 200. Giỏ 2 A + 1 B, 275.000 đ. Số lượng 3. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        2,
+        1
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/cart/add",
+          "status": 200,
+          "message": "Đã thêm sản phẩm vào giỏ hàng thành công!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [
+            2
+          ],
+          "B": [
+            1
+          ]
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-058",
+      "req": "R04.3",
+      "method": "EP",
+      "title": "Xóa A và giữ B",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 1,
+        "stock": 10
+      },
+      "data": "ID dòng A",
+      "steps": "1. Gửi DELETE /cart/{id A} với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Chấp nhận. Giỏ 1 B, tổng 75.000 đ. Tồn không đổi.",
+      "op": "delete",
+      "q": null,
+      "sku": "A",
+      "a": 0,
+      "b": 1,
+      "http": 200,
+      "pre": "KH_A đăng nhập. Giỏ 2 A + 1 B. Tồn A = 10, B = 1.",
+      "actual": "HTTP 200. Giỏ 1 B, 75.000 đ. Số lượng 1. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        1
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "DELETE",
+          "path": "/cart/11",
+          "status": 200,
+          "message": "Đã xóa sản phẩm khỏi giỏ hàng!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": [
+            1
+          ]
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-059",
+      "req": "R04.3",
+      "method": "EP",
+      "title": "Xóa dòng cuối",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 0,
+        "stock": 10
+      },
+      "data": "ID dòng A",
+      "steps": "1. Gửi DELETE /cart/{id A} với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Chấp nhận. Giỏ rỗng, tổng 0 đ. Tồn không đổi.",
+      "op": "delete",
+      "q": null,
+      "sku": "A",
+      "a": 0,
+      "b": 0,
+      "http": 200,
+      "pre": "KH_A đăng nhập. Giỏ 2 A. Tồn A = 10.",
+      "actual": "HTTP 200. Giỏ rỗng, 0 đ. Số lượng 0. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "DELETE",
+          "path": "/cart/13",
+          "status": 200,
+          "message": "Đã xóa sản phẩm khỏi giỏ hàng!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-060",
+      "req": "R04.3",
+      "method": "EP",
+      "title": "Xóa đồng thời cả hai dòng",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 1,
+        "stock": 10
+      },
+      "data": "cart_item_ids gồm ID dòng A và B",
+      "steps": "1. Gửi POST /cart/bulk-delete với dữ liệu bên trái.\n2. Đọc GET /cart và /cart/count. Đối chiếu tổng và tồn.",
+      "expected": "Chấp nhận. Giỏ rỗng, tổng 0 đ. Tồn không đổi.",
+      "op": "bulk",
+      "q": null,
+      "sku": "A",
+      "a": 0,
+      "b": 0,
+      "http": 200,
+      "pre": "KH_A đăng nhập. Giỏ 2 A + 1 B. Tồn A = 10, B = 1.",
+      "actual": "HTTP 200. Giỏ rỗng, 0 đ. Số lượng 0. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/cart/bulk-delete",
+          "status": 200,
+          "message": "Đã xóa các sản phẩm được chọn khỏi giỏ hàng!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart",
+          "status": 200,
+          "message": "Lấy danh sách giỏ hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/cart/count",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-061",
+      "req": "R05.1",
+      "method": "BVA",
+      "title": "SĐT chỉ có 9 chữ số",
+      "priority": "P2",
+      "setup": {
+        "address": false
+      },
+      "data": "SĐT 090123456\nĐịa chỉ 12 Đường Mẫu",
+      "steps": "1. POST /addresses/add, giữ các trường còn lại theo mẫu.\n2. Đọc GET /addresses và kiểm tra dữ liệu đã lưu.",
+      "expected": "Báo lỗi số điện thoại. Sổ địa chỉ vẫn rỗng.",
+      "phone": "090123456",
+      "street": "12 Đường Mẫu",
+      "http": 422,
+      "pre": "KH_A đăng nhập, sổ địa chỉ trống.",
+      "actual": "HTTP 201. Đã lưu 1 địa chỉ với SĐT 090123456.",
+      "ok": false,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/addresses/add",
+          "status": 201,
+          "message": "Đã thêm địa chỉ mới vào sổ địa chỉ thành công!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/addresses",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": false,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": false
+      },
+      "status": "Fail",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "090123456",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-062",
+      "req": "R05.1",
+      "method": "BVA",
+      "title": "SĐT đủ 10 chữ số, có số 0 đầu",
+      "priority": "P2",
+      "setup": {
+        "address": false
+      },
+      "data": "SĐT 0901234567\nĐịa chỉ 12 Đường Mẫu",
+      "steps": "1. POST /addresses/add, giữ các trường còn lại theo mẫu.\n2. Đọc GET /addresses và kiểm tra dữ liệu đã lưu.",
+      "expected": "Lưu đúng một địa chỉ và giữ số 0 đầu.",
+      "phone": "0901234567",
+      "street": "12 Đường Mẫu",
+      "http": 201,
+      "pre": "KH_A đăng nhập, sổ địa chỉ trống.",
+      "actual": "HTTP 201. Đã lưu 1 địa chỉ với SĐT 0901234567.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/addresses/add",
+          "status": 201,
+          "message": "Đã thêm địa chỉ mới vào sổ địa chỉ thành công!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/addresses",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-063",
+      "req": "R05.1",
+      "method": "BVA",
+      "title": "SĐT có 11 chữ số",
+      "priority": "P2",
+      "setup": {
+        "address": false
+      },
+      "data": "SĐT 09012345678\nĐịa chỉ 12 Đường Mẫu",
+      "steps": "1. POST /addresses/add, giữ các trường còn lại theo mẫu.\n2. Đọc GET /addresses và kiểm tra dữ liệu đã lưu.",
+      "expected": "Báo lỗi số điện thoại. Sổ địa chỉ vẫn rỗng.",
+      "phone": "09012345678",
+      "street": "12 Đường Mẫu",
+      "http": 422,
+      "pre": "KH_A đăng nhập, sổ địa chỉ trống.",
+      "actual": "HTTP 201. Đã lưu 1 địa chỉ với SĐT 09012345678.",
+      "ok": false,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/addresses/add",
+          "status": 201,
+          "message": "Đã thêm địa chỉ mới vào sổ địa chỉ thành công!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/addresses",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": false,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": false
+      },
+      "status": "Fail",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "09012345678",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-064",
+      "req": "R05.1",
+      "method": "EP",
+      "title": "SĐT chứa một chữ cái",
+      "priority": "P2",
+      "setup": {
+        "address": false
+      },
+      "data": "SĐT 09012A4567\nĐịa chỉ 12 Đường Mẫu",
+      "steps": "1. POST /addresses/add, giữ các trường còn lại theo mẫu.\n2. Đọc GET /addresses và kiểm tra dữ liệu đã lưu.",
+      "expected": "Báo lỗi số điện thoại. Sổ địa chỉ vẫn rỗng.",
+      "phone": "09012A4567",
+      "street": "12 Đường Mẫu",
+      "http": 422,
+      "pre": "KH_A đăng nhập, sổ địa chỉ trống.",
+      "actual": "HTTP 201. Đã lưu 1 địa chỉ với SĐT 09012A4567.",
+      "ok": false,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/addresses/add",
+          "status": 201,
+          "message": "Đã thêm địa chỉ mới vào sổ địa chỉ thành công!",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/addresses",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": false,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": false
+      },
+      "status": "Fail",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "09012A4567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-065",
+      "req": "R05.1",
+      "method": "EP",
+      "title": "Để trống địa chỉ cụ thể",
+      "priority": "P2",
+      "setup": {
+        "address": false
+      },
+      "data": "SĐT 0901234567\nĐịa chỉ chuỗi rỗng",
+      "steps": "1. POST /addresses/add, giữ các trường còn lại theo mẫu.\n2. Đọc GET /addresses và kiểm tra dữ liệu đã lưu.",
+      "expected": "Báo lỗi địa chỉ. Sổ địa chỉ vẫn rỗng.",
+      "phone": "0901234567",
+      "street": "",
+      "http": 422,
+      "pre": "KH_A đăng nhập, sổ địa chỉ trống.",
+      "actual": "HTTP 422. Không lưu địa chỉ. Trường lỗi specific_address.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/addresses/add",
+          "status": 422,
+          "message": "Vui lòng nhập địa chỉ cụ thể.",
+          "fields": [
+            "specific_address"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/addresses",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": []
+      }
+    },
+    {
+      "id": "TC-066",
+      "req": "R05.1",
+      "method": "EP",
+      "title": "Địa chỉ chỉ có khoảng trắng",
+      "priority": "P2",
+      "setup": {
+        "address": false
+      },
+      "data": "SĐT 0901234567\nĐịa chỉ 3 dấu cách",
+      "steps": "1. POST /addresses/add, giữ các trường còn lại theo mẫu.\n2. Đọc GET /addresses và kiểm tra dữ liệu đã lưu.",
+      "expected": "Báo lỗi địa chỉ. Sổ địa chỉ vẫn rỗng.",
+      "phone": "0901234567",
+      "street": "   ",
+      "http": 422,
+      "pre": "KH_A đăng nhập, sổ địa chỉ trống.",
+      "actual": "HTTP 422. Không lưu địa chỉ. Trường lỗi specific_address.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/addresses/add",
+          "status": 422,
+          "message": "Vui lòng nhập địa chỉ cụ thể.",
+          "fields": [
+            "specific_address"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/addresses",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": []
+      }
+    },
+    {
+      "id": "TC-067",
+      "req": "R05.2",
+      "method": "Bảng quyết định",
+      "title": "Đặt COD đủ điều kiện",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 1
+      },
+      "data": "COD. Chọn cả A và B",
+      "steps": "1. POST /checkout theo điều kiện.\n2. Đối chiếu đơn, chi tiết, giỏ và tồn kho trong MySQL.",
+      "expected": "Tạo 1 đơn chờ xác nhận, 2 chi tiết, 275.000 đ. Giỏ trống, tồn A/B = 8/0.",
+      "http": 201,
+      "pre": "KH_A đăng nhập. Giỏ 2 A + 1 B. Tồn A = 10, B = 1. Có địa chỉ.",
+      "actual": "HTTP 201. 275.000 đ, 2 dòng. Giỏ rỗng.  Tồn A/B = 8/0.",
+      "ok": true,
+      "expectedStock": [
+        8,
+        0
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": {
+        "amount": 275000,
+        "status": "pending",
+        "A": 2,
+        "B": 1
+      },
+      "log": [
+        {
+          "method": "POST",
+          "path": "/checkout",
+          "status": 201,
+          "message": "Đặt hàng thành công! Đơn hàng của bạn chọn hình thức nhận tiền mặt (COD).",
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 8,
+          "B": 0
+        },
+        "orders": [
+          {
+            "id": 1,
+            "status": "pending",
+            "payment_method": "cash_on_delivery",
+            "total_amount": "275000.00",
+            "user_address_id": 22,
+            "items": [
+              {
+                "product_variant_id": 55,
+                "quantity": 2,
+                "unit_price": "100000.00"
+              },
+              {
+                "product_variant_id": 56,
+                "quantity": 1,
+                "unit_price": "75000.00"
+              }
+            ]
+          }
+        ],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-068",
+      "req": "R05.2",
+      "method": "Bảng quyết định",
+      "title": "Chưa đăng nhập",
+      "priority": "P1",
+      "setup": {
+        "A": 1
+      },
+      "data": "COD. Không gửi token",
+      "steps": "1. POST /checkout theo điều kiện.\n2. Đối chiếu đơn, chi tiết, giỏ và tồn kho trong MySQL.",
+      "expected": "Từ chối yêu cầu chưa xác thực. Không tạo đơn, không đổi giỏ và tồn.",
+      "http": 401,
+      "pre": "Không có phiên. Giỏ 1 A. Tồn A = 10. Có địa chỉ.",
+      "actual": "HTTP 401. 0 đơn. Giỏ 1 A.  Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        1,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/checkout",
+          "status": 401,
+          "message": "Unauthenticated.",
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [
+            1
+          ],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-069",
+      "req": "R05.2",
+      "method": "Bảng quyết định",
+      "title": "Giỏ trống",
+      "priority": "P1",
+      "setup": {},
+      "data": "COD. Không có dòng hàng",
+      "steps": "1. POST /checkout theo điều kiện.\n2. Đối chiếu đơn, chi tiết, giỏ và tồn kho trong MySQL.",
+      "expected": "Từ chối giỏ trống. Không tạo đơn, tồn giữ nguyên.",
+      "http": 400,
+      "pre": "KH_A đăng nhập. Giỏ rỗng. Tồn A = 10. Có địa chỉ.",
+      "actual": "HTTP 400. 0 đơn. Giỏ rỗng.  Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/checkout",
+          "status": 400,
+          "message": "Không thể thanh toán do không có sản phẩm nào được chọn.",
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-070",
+      "req": "R05.2",
+      "method": "Bảng quyết định",
+      "title": "Tồn giảm trước khi đặt",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "stock": 1
+      },
+      "data": "COD. Đặt 2 A khi chỉ còn 1",
+      "steps": "1. POST /checkout theo điều kiện.\n2. Đối chiếu đơn, chi tiết, giỏ và tồn kho trong MySQL.",
+      "expected": "Từ chối thiếu hàng. Không tạo đơn, giữ 2 A trong giỏ và tồn 1.",
+      "http": 400,
+      "pre": "KH_A đăng nhập. Giỏ 2 A. Tồn A = 1. Có địa chỉ.",
+      "actual": "HTTP 400. 0 đơn. Giỏ 2 A.  Tồn A/B = 1/1.",
+      "ok": true,
+      "expectedStock": [
+        1,
+        1
+      ],
+      "wantedCart": [
+        2,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/checkout",
+          "status": 400,
+          "message": "Sản phẩm 'SP_A' trong kho không đủ số lượng đáp ứng.",
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [
+            2
+          ],
+          "B": []
+        },
+        "stock": {
+          "A": 1,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-071",
+      "req": "R05.2",
+      "method": "Bảng quyết định",
+      "title": "Không có địa chỉ giao hàng",
+      "priority": "P1",
+      "setup": {
+        "A": 1,
+        "address": false
+      },
+      "data": "COD. Bỏ user_address_id",
+      "steps": "1. POST /checkout theo điều kiện.\n2. Đối chiếu đơn, chi tiết, giỏ và tồn kho trong MySQL.",
+      "expected": "Báo thiếu địa chỉ. Không tạo đơn, giữ 1 A và tồn 10.",
+      "http": 422,
+      "pre": "KH_A đăng nhập. Giỏ 1 A. Tồn A = 10. Chưa có địa chỉ.",
+      "actual": "HTTP 422. 0 đơn. Giỏ 1 A.  Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        1,
+        0
+      ],
+      "wantedOrder": null,
+      "log": [
+        {
+          "method": "POST",
+          "path": "/checkout",
+          "status": 422,
+          "message": "Vui lòng chọn địa chỉ giao hàng.",
+          "fields": [
+            "user_address_id"
+          ]
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [
+            1
+          ],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [],
+        "addresses": []
+      }
+    },
+    {
+      "id": "TC-072",
+      "req": "R05.2",
+      "method": "BVA",
+      "title": "Mua đúng sản phẩm cuối",
+      "priority": "P1",
+      "setup": {
+        "A": 1,
+        "stock": 1
+      },
+      "data": "COD. Chọn 1 A, tồn 1",
+      "steps": "1. POST /checkout theo điều kiện.\n2. Đối chiếu đơn, chi tiết, giỏ và tồn kho trong MySQL.",
+      "expected": "Tạo đơn 100.000 đ, giỏ trống và tồn A bằng 0.",
+      "http": 201,
+      "pre": "KH_A đăng nhập. Giỏ 1 A. Tồn A = 1. Có địa chỉ.",
+      "actual": "HTTP 201. 100.000 đ, 1 dòng. Giỏ rỗng.  Tồn A/B = 0/1.",
+      "ok": true,
+      "expectedStock": [
+        0,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": {
+        "amount": 100000,
+        "status": "pending",
+        "A": 1,
+        "B": 0
+      },
+      "log": [
+        {
+          "method": "POST",
+          "path": "/checkout",
+          "status": 201,
+          "message": "Đặt hàng thành công! Đơn hàng của bạn chọn hình thức nhận tiền mặt (COD).",
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 0,
+          "B": 1
+        },
+        "orders": [
+          {
+            "id": 2,
+            "status": "pending",
+            "payment_method": "cash_on_delivery",
+            "total_amount": "100000.00",
+            "user_address_id": 26,
+            "items": [
+              {
+                "product_variant_id": 65,
+                "quantity": 1,
+                "unit_price": "100000.00"
+              }
+            ]
+          }
+        ],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-073",
+      "req": "R05.2",
+      "method": "Thăm dò",
+      "title": "Chỉ đặt dòng đã chọn",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 1
+      },
+      "data": "COD. cart_item_ids chỉ có ID dòng A",
+      "steps": "1. POST /checkout theo điều kiện.\n2. Đối chiếu đơn, chi tiết, giỏ và tồn kho trong MySQL.",
+      "expected": "Tạo đơn 200.000 đ cho 2 A, giữ B trong giỏ, tồn A/B = 8/1.",
+      "http": 201,
+      "pre": "KH_A đăng nhập. Giỏ 2 A + 1 B. Tồn A = 10, B = 1. Có địa chỉ.",
+      "actual": "HTTP 201. 200.000 đ, 1 dòng. Giỏ 1 B.  Tồn A/B = 8/1.",
+      "ok": true,
+      "expectedStock": [
+        8,
+        1
+      ],
+      "wantedCart": [
+        0,
+        1
+      ],
+      "wantedOrder": {
+        "amount": 200000,
+        "status": "pending",
+        "A": 2,
+        "B": 0
+      },
+      "log": [
+        {
+          "method": "POST",
+          "path": "/checkout",
+          "status": 201,
+          "message": "Đặt hàng thành công! Đơn hàng của bạn chọn hình thức nhận tiền mặt (COD).",
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": [
+            1
+          ]
+        },
+        "stock": {
+          "A": 8,
+          "B": 1
+        },
+        "orders": [
+          {
+            "id": 3,
+            "status": "pending",
+            "payment_method": "cash_on_delivery",
+            "total_amount": "200000.00",
+            "user_address_id": 27,
+            "items": [
+              {
+                "product_variant_id": 67,
+                "quantity": 2,
+                "unit_price": "100000.00"
+              }
+            ]
+          }
+        ],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-074",
+      "req": "R05.3",
+      "method": "EP",
+      "title": "Đọc lịch sử và chi tiết đơn",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 1
+      },
+      "data": "Đơn 2 A và 1 B",
+      "steps": "GET /orders. Mở đơn và đối chiếu mã đơn, hai dòng, giá và số lượng.",
+      "expected": "Đúng 1 đơn của KH_A, 2 A, 1 B, tổng 275.000 đ.",
+      "pre": "KH_A đã đặt COD 2 A + 1 B. Đơn pending, tồn A còn 8.",
+      "actual": "1 đơn. 2 dòng, tổng 275.000 đ. Tồn A/B = 8/0.",
+      "ok": true,
+      "expectedStock": [
+        8,
+        0
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": {
+        "amount": 275000,
+        "status": "pending",
+        "A": 2,
+        "B": 1
+      },
+      "log": [
+        {
+          "method": "POST",
+          "path": "/checkout",
+          "status": 201,
+          "message": "Đặt hàng thành công! Đơn hàng của bạn chọn hình thức nhận tiền mặt (COD).",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/orders",
+          "status": 200,
+          "message": "Tải danh sách lịch sử đơn hàng thành công.",
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 8,
+          "B": 0
+        },
+        "orders": [
+          {
+            "id": 4,
+            "status": "pending",
+            "payment_method": "cash_on_delivery",
+            "total_amount": "275000.00",
+            "user_address_id": 28,
+            "items": [
+              {
+                "product_variant_id": 69,
+                "quantity": 2,
+                "unit_price": "100000.00"
+              },
+              {
+                "product_variant_id": 70,
+                "quantity": 1,
+                "unit_price": "75000.00"
+              }
+            ]
+          }
+        ],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-075",
+      "req": "R05.3",
+      "method": "EP",
+      "title": "Tách lịch sử của hai khách",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 0
+      },
+      "data": "KH_B chưa có đơn",
+      "steps": "Đăng nhập KH_B. GET /orders, kiểm tra trạng thái đơn KH_A qua GET /orders/{id}/status.",
+      "expected": "Danh sách của B rỗng. Không trả trạng thái đơn của A.",
+      "pre": "KH_A đã đặt COD 2 A. Đơn pending, tồn A còn 8.",
+      "actual": "B thấy 0 đơn. Đọc trạng thái đơn A nhận HTTP 404. Tồn A/B = 8/1.",
+      "ok": true,
+      "expectedStock": [
+        8,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": {
+        "amount": 200000,
+        "status": "pending",
+        "A": 2,
+        "B": 0
+      },
+      "log": [
+        {
+          "method": "POST",
+          "path": "/checkout",
+          "status": 201,
+          "message": "Đặt hàng thành công! Đơn hàng của bạn chọn hình thức nhận tiền mặt (COD).",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/orders",
+          "status": 200,
+          "message": "Tải danh sách lịch sử đơn hàng thành công.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/orders/5/status",
+          "status": 404,
+          "message": "Không tìm thấy đơn hàng",
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 8,
+          "B": 1
+        },
+        "orders": [
+          {
+            "id": 5,
+            "status": "pending",
+            "payment_method": "cash_on_delivery",
+            "total_amount": "200000.00",
+            "user_address_id": 29,
+            "items": [
+              {
+                "product_variant_id": 71,
+                "quantity": 2,
+                "unit_price": "100000.00"
+              }
+            ]
+          }
+        ],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-076",
+      "req": "R05.4",
+      "method": "Chuyển trạng thái",
+      "title": "Hủy đơn chờ xác nhận hai lần",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 0
+      },
+      "data": "Chủ đơn, pending",
+      "steps": "Chủ đơn POST /orders/{id}/cancel hai lần. Kiểm tra tồn sau mỗi lần.",
+      "expected": "Lần đầu hủy và hoàn 2 A. Lần hai bị từ chối. Tồn cuối 10.",
+      "pre": "KH_A đã đặt COD 2 A. Đơn pending, tồn A còn 8.",
+      "actual": "Hủy lần 1 và 2 nhận HTTP 200 và 400. cancelled, tồn sau lần 1 là 10. Tồn A/B = 10/1.",
+      "ok": true,
+      "expectedStock": [
+        10,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": {
+        "amount": 200000,
+        "status": "cancelled",
+        "A": 2,
+        "B": 0
+      },
+      "log": [
+        {
+          "method": "POST",
+          "path": "/checkout",
+          "status": 201,
+          "message": "Đặt hàng thành công! Đơn hàng của bạn chọn hình thức nhận tiền mặt (COD).",
+          "fields": []
+        },
+        {
+          "method": "POST",
+          "path": "/orders/6/cancel",
+          "status": 200,
+          "message": "Đã hủy đơn hàng thành công! Sản phẩm đã được hoàn trả lại vào kho.",
+          "fields": []
+        },
+        {
+          "method": "POST",
+          "path": "/orders/6/cancel",
+          "status": 400,
+          "message": "Đơn hàng đã được xử lý hoặc đã hủy, không thể thực hiện hủy lúc này.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/orders/6/status",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [
+          {
+            "id": 6,
+            "status": "cancelled",
+            "payment_method": "cash_on_delivery",
+            "total_amount": "200000.00",
+            "user_address_id": 30,
+            "items": [
+              {
+                "product_variant_id": 73,
+                "quantity": 2,
+                "unit_price": "100000.00"
+              }
+            ]
+          }
+        ],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-077",
+      "req": "R05.4",
+      "method": "Chuyển trạng thái",
+      "title": "Từ chối hủy sau xác nhận",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 0
+      },
+      "data": "Chủ đơn, confirmed",
+      "steps": "Shop xác nhận. Chủ đơn yêu cầu hủy. Đọc lại trạng thái và tồn.",
+      "expected": "Từ chối hủy. Giữ confirmed và tồn 8.",
+      "pre": "KH_A đã đặt COD 2 A. Đơn pending, tồn A còn 8.",
+      "actual": "Hủy nhận HTTP 400. Trạng thái confirmed. Tồn A/B = 8/1.",
+      "ok": true,
+      "expectedStock": [
+        8,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": {
+        "amount": 200000,
+        "status": "confirmed",
+        "A": 2,
+        "B": 0
+      },
+      "log": [
+        {
+          "method": "POST",
+          "path": "/checkout",
+          "status": 201,
+          "message": "Đặt hàng thành công! Đơn hàng của bạn chọn hình thức nhận tiền mặt (COD).",
+          "fields": []
+        },
+        {
+          "method": "PATCH",
+          "path": "/seller/orders/7",
+          "status": 200,
+          "message": "Cập nhật trạng thái đơn hàng thành công",
+          "fields": []
+        },
+        {
+          "method": "POST",
+          "path": "/orders/7/cancel",
+          "status": 400,
+          "message": "Đơn hàng đã được xử lý hoặc đã hủy, không thể thực hiện hủy lúc này.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/orders/7/status",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 8,
+          "B": 1
+        },
+        "orders": [
+          {
+            "id": 7,
+            "status": "confirmed",
+            "payment_method": "cash_on_delivery",
+            "total_amount": "200000.00",
+            "user_address_id": 31,
+            "items": [
+              {
+                "product_variant_id": 75,
+                "quantity": 2,
+                "unit_price": "100000.00"
+              }
+            ]
+          }
+        ],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-078",
+      "req": "R05.4",
+      "method": "EP",
+      "title": "Chỉ chủ đơn có quyền hủy",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 0
+      },
+      "data": "KH_B, đơn pending của A",
+      "steps": "KH_B gửi yêu cầu hủy đơn KH_A. KH_A đọc lại trạng thái.",
+      "expected": "Từ chối. Đơn vẫn pending và tồn 8.",
+      "pre": "KH_A đã đặt COD 2 A. Đơn pending, tồn A còn 8.",
+      "actual": "Hủy nhận HTTP 404. Trạng thái pending. Tồn A/B = 8/1.",
+      "ok": true,
+      "expectedStock": [
+        8,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": {
+        "amount": 200000,
+        "status": "pending",
+        "A": 2,
+        "B": 0
+      },
+      "log": [
+        {
+          "method": "POST",
+          "path": "/checkout",
+          "status": 201,
+          "message": "Đặt hàng thành công! Đơn hàng của bạn chọn hình thức nhận tiền mặt (COD).",
+          "fields": []
+        },
+        {
+          "method": "POST",
+          "path": "/orders/8/cancel",
+          "status": 404,
+          "message": "Không tìm thấy đơn hàng yêu cầu.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/orders/8/status",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 8,
+          "B": 1
+        },
+        "orders": [
+          {
+            "id": 8,
+            "status": "pending",
+            "payment_method": "cash_on_delivery",
+            "total_amount": "200000.00",
+            "user_address_id": 32,
+            "items": [
+              {
+                "product_variant_id": 77,
+                "quantity": 2,
+                "unit_price": "100000.00"
+              }
+            ]
+          }
+        ],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-079",
+      "req": "R05.4",
+      "method": "Chuyển trạng thái",
+      "title": "Giao hàng theo thứ tự và kiểm tra quyền hủy",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 0
+      },
+      "data": "confirmed, shipping, delivered",
+      "steps": "Shop xác nhận rồi giao. Chủ đơn thử hủy khi đang giao và sau khi nhận.",
+      "expected": "Đúng thứ tự, hai lần hủy đều bị từ chối. Giữ delivered, tồn 8.",
+      "pre": "KH_A đã đặt COD 2 A. Đơn pending, tồn A còn 8.",
+      "actual": "confirmed → shipping → delivered. Hủy nhận HTTP 400 và 400. Tồn A/B = 8/1.",
+      "ok": true,
+      "expectedStock": [
+        8,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": {
+        "amount": 200000,
+        "status": "delivered",
+        "A": 2,
+        "B": 0
+      },
+      "log": [
+        {
+          "method": "POST",
+          "path": "/checkout",
+          "status": 201,
+          "message": "Đặt hàng thành công! Đơn hàng của bạn chọn hình thức nhận tiền mặt (COD).",
+          "fields": []
+        },
+        {
+          "method": "PATCH",
+          "path": "/seller/orders/9",
+          "status": 200,
+          "message": "Cập nhật trạng thái đơn hàng thành công",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/orders/9/status",
+          "status": 200,
+          "fields": []
+        },
+        {
+          "method": "PATCH",
+          "path": "/seller/orders/9",
+          "status": 200,
+          "message": "Cập nhật trạng thái đơn hàng thành công",
+          "fields": []
+        },
+        {
+          "method": "POST",
+          "path": "/orders/9/cancel",
+          "status": 400,
+          "message": "Đơn hàng đã được xử lý hoặc đã hủy, không thể thực hiện hủy lúc này.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/orders/9/status",
+          "status": 200,
+          "fields": []
+        },
+        {
+          "method": "PATCH",
+          "path": "/seller/orders/9",
+          "status": 200,
+          "message": "Cập nhật trạng thái đơn hàng thành công",
+          "fields": []
+        },
+        {
+          "method": "POST",
+          "path": "/orders/9/cancel",
+          "status": 400,
+          "message": "Đơn hàng đã được xử lý hoặc đã hủy, không thể thực hiện hủy lúc này.",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/orders/9/status",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": true,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": true,
+        "checkAddr": true
+      },
+      "status": "Pass",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 8,
+          "B": 1
+        },
+        "orders": [
+          {
+            "id": 9,
+            "status": "delivered",
+            "payment_method": "cash_on_delivery",
+            "total_amount": "200000.00",
+            "user_address_id": 33,
+            "items": [
+              {
+                "product_variant_id": 79,
+                "quantity": 2,
+                "unit_price": "100000.00"
+              }
+            ]
+          }
+        ],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-080",
+      "req": "R05.4",
+      "method": "Thăm dò",
+      "title": "Bỏ qua xác nhận và vận chuyển",
+      "priority": "P1",
+      "setup": {
+        "A": 2,
+        "B": 0
+      },
+      "data": "pending sang delivered",
+      "steps": "Shop PATCH /seller/orders/{id} trực tiếp sang delivered. Chủ đơn đọc trạng thái và thanh toán.",
+      "expected": "Từ chối nhảy trạng thái. Giữ pending, chưa thanh toán, tồn 8.",
+      "pre": "KH_A đã đặt COD 2 A. Đơn pending, tồn A còn 8.",
+      "actual": "HTTP 200. Đơn delivered, thanh toán paid. Tồn A/B = 8/1.",
+      "ok": false,
+      "expectedStock": [
+        8,
+        1
+      ],
+      "wantedCart": [
+        0,
+        0
+      ],
+      "wantedOrder": {
+        "amount": 200000,
+        "status": "pending",
+        "A": 2,
+        "B": 0
+      },
+      "log": [
+        {
+          "method": "POST",
+          "path": "/checkout",
+          "status": 201,
+          "message": "Đặt hàng thành công! Đơn hàng của bạn chọn hình thức nhận tiền mặt (COD).",
+          "fields": []
+        },
+        {
+          "method": "PATCH",
+          "path": "/seller/orders/10",
+          "status": 200,
+          "message": "Cập nhật trạng thái đơn hàng thành công",
+          "fields": []
+        },
+        {
+          "method": "GET",
+          "path": "/orders/10/status",
+          "status": 200,
+          "fields": []
+        }
+      ],
+      "checks": {
+        "response": false,
+        "checkCart": true,
+        "checkStock": true,
+        "checkOrder": false,
+        "checkAddr": true
+      },
+      "status": "Fail",
+      "database": {
+        "cart": {
+          "A": [],
+          "B": []
+        },
+        "stock": {
+          "A": 8,
+          "B": 1
+        },
+        "orders": [
+          {
+            "id": 10,
+            "status": "delivered",
+            "payment_method": "cash_on_delivery",
+            "total_amount": "200000.00",
+            "user_address_id": 34,
+            "items": [
+              {
+                "product_variant_id": 81,
+                "quantity": 2,
+                "unit_price": "100000.00"
+              }
+            ]
+          }
+        ],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    }
+  ]
+}

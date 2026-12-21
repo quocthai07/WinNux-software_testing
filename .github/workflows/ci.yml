@@ -35,22 +35,76 @@ jobs:
   playwright:
     name: Playwright E2E Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: shopmee_long_tc_ci
+          MYSQL_USER: shopmee_ci
+          MYSQL_PASSWORD: ci_only
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -u shopmee_ci -pci_only"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      APP_ENV: testing
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8080
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: shopmee_long_tc_ci
+      DB_USERNAME: shopmee_ci
+      DB_PASSWORD: ci_only
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+      BCRYPT_ROUNDS: 4
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js 20
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: "20"
-
-      - name: Run Playwright tests (if configured)
+          node-version: "22"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mbstring, pdo_mysql, zip
+          coverage: none
+      - name: Prepare Laravel and test database
+        working-directory: Shopmee
         run: |
-          if [ -f tests/e2e/package.json ]; then
-            cd tests/e2e
-            npm ci
-            npx playwright install --with-deps chromium
-            npx playwright test
-          else
-            echo "Playwright suite in tests/e2e/ not added yet - skipping."
-          fi
+          cp .env.example .env
+          composer install --no-interaction --prefer-dist
+          php artisan key:generate --force
+          php artisan migrate --force
+      - name: Install frontend packages
+        working-directory: shopmee-ui
+        run: npm ci
+      - name: Install Playwright and Chromium
+        working-directory: tests/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run browser tests with the local API and UI
+        run: |
+          (cd Shopmee && exec php -S 127.0.0.1:8080 -t public) > "$RUNNER_TEMP/php.log" 2>&1 &
+          api=$!
+          (cd shopmee-ui && exec npm run dev -- --host localhost --port 5173 --strictPort) > "$RUNNER_TEMP/vite.log" 2>&1 &
+          ui=$!
+          trap 'kill "$api" "$ui" 2>/dev/null || true' EXIT
+          curl --retry 20 --retry-connrefused --retry-delay 1 -sS -o /dev/null http://127.0.0.1:8080/
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS -o /dev/null http://localhost:5173/
+          cd tests/e2e
+          npx playwright test --workers=1
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: tests/e2e/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
