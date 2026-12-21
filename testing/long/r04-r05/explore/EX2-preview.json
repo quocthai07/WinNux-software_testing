@@ -1,0 +1,160 @@
+[
+  {
+    "time": "2026-12-21T11:32:25.631Z",
+    "event": "Điều lệ",
+    "values": "Thử bỏ chọn B khi thanh toán và theo dõi B, tồn kho và số tiền khi hủy A."
+  },
+  {
+    "time": "2026-12-21T11:32:26.414Z",
+    "event": "Trước thao tác",
+    "values": {
+      "cart": {
+        "A": [
+          2
+        ],
+        "B": [
+          1
+        ]
+      },
+      "stock": {
+        "A": 10,
+        "B": 1
+      },
+      "orders": [],
+      "addresses": [
+        {
+          "receiver_phone": "0901234567",
+          "specific_address": "12 Đường Mẫu"
+        }
+      ]
+    }
+  },
+  {
+    "time": "2026-12-21T11:32:27.280Z",
+    "event": "GET /cart số 1",
+    "values": 200
+  },
+  {
+    "time": "2026-12-21T11:32:27.511Z",
+    "event": "Ô chọn B ngay sau thao tác",
+    "values": false
+  },
+  {
+    "time": "2026-12-21T11:32:27.512Z",
+    "event": "Tổng ngay sau thao tác",
+    "values": "200.000 ₫"
+  },
+  {
+    "time": "2026-12-21T11:32:29.671Z",
+    "event": "Ô chọn B sau khi chờ",
+    "values": false
+  },
+  {
+    "time": "2026-12-21T11:32:29.672Z",
+    "event": "Tổng tiền sau bỏ chọn B",
+    "values": "200.000 ₫"
+  },
+  {
+    "time": "2026-12-21T11:32:29.728Z",
+    "event": "Thân yêu cầu đặt đơn",
+    "values": {
+      "user_address_id": 93,
+      "payment_method": "cash_on_delivery",
+      "description": "",
+      "cart_item_ids": [
+        96
+      ]
+    }
+  },
+  {
+    "time": "2026-12-21T11:32:30.427Z",
+    "event": "Đã đặt COD",
+    "values": {
+      "cart": {
+        "A": [],
+        "B": [
+          1
+        ]
+      },
+      "stock": {
+        "A": 8,
+        "B": 1
+      },
+      "orders": [
+        {
+          "id": 30,
+          "status": "pending",
+          "payment_status": "pending",
+          "payment_method": "cash_on_delivery",
+          "total_amount": "200000.00",
+          "user_address_id": 93,
+          "items": [
+            {
+              "product_variant_id": 207,
+              "quantity": 2,
+              "unit_price": "100000.00"
+            }
+          ]
+        }
+      ],
+      "addresses": [
+        {
+          "receiver_phone": "0901234567",
+          "specific_address": "12 Đường Mẫu"
+        }
+      ]
+    }
+  },
+  {
+    "time": "2026-12-21T11:32:31.936Z",
+    "event": "Hủy đơn",
+    "values": 200
+  },
+  {
+    "time": "2026-12-21T11:32:34.160Z",
+    "event": "GET /cart số 2",
+    "values": 200
+  },
+  {
+    "time": "2026-12-21T11:32:34.588Z",
+    "event": "Sau khi quay lại giỏ",
+    "values": [
+      "75.000 ₫",
+      {
+        "cart": {
+          "A": [],
+          "B": [
+            1
+          ]
+        },
+        "stock": {
+          "A": 10,
+          "B": 1
+        },
+        "orders": [
+          {
+            "id": 30,
+            "status": "cancelled",
+            "payment_status": "pending",
+            "payment_method": "cash_on_delivery",
+            "total_amount": "200000.00",
+            "user_address_id": 93,
+            "items": [
+              {
+                "product_variant_id": 207,
+                "quantity": 2,
+                "unit_price": "100000.00"
+              }
+            ]
+          }
+        ],
+        "addresses": [
+          {
+            "receiver_phone": "0901234567",
+            "specific_address": "12 Đường Mẫu"
+          }
+        ]
+      }
+    ]
+  }
+]

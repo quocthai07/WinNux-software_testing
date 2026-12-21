@@ -1,0 +1,75 @@
+{
+  "time": "2026-12-21T11:32:08.656Z",
+  "rows": [
+    {
+      "id": "BVA0",
+      "input": "\"\"",
+      "length": 0,
+      "trimmed": 0,
+      "http": 422,
+      "saved": 0,
+      "storedLength": null,
+      "expected": 422
+    },
+    {
+      "id": "BVA1",
+      "input": "\" \"",
+      "length": 1,
+      "trimmed": 0,
+      "http": 422,
+      "saved": 0,
+      "storedLength": null,
+      "expected": 422
+    },
+    {
+      "id": "BVA2",
+      "input": "\"A\"",
+      "length": 1,
+      "trimmed": 1,
+      "http": 201,
+      "saved": 1,
+      "storedLength": 1,
+      "expected": 201
+    },
+    {
+      "id": "BVA3",
+      "input": "\"AB\"",
+      "length": 2,
+      "trimmed": 2,
+      "http": 201,
+      "saved": 1,
+      "storedLength": 2,
+      "expected": 201
+    },
+    {
+      "id": "BVA4",
+      "input": "a × 254",
+      "length": 254,
+      "trimmed": 254,
+      "http": 201,
+      "saved": 1,
+      "storedLength": 254,
+      "expected": 201
+    },
+    {
+      "id": "BVA5",
+      "input": "a × 255",
+      "length": 255,
+      "trimmed": 255,
+      "http": 201,
+      "saved": 1,
+      "storedLength": 255,
+      "expected": 201
+    },
+    {
+      "id": "BVA6",
+      "input": "a × 256",
+      "length": 256,
+      "trimmed": 256,
+      "http": 422,
+      "saved": 0,
+      "storedLength": null,
+      "expected": 422
+    }
+  ]
+}
