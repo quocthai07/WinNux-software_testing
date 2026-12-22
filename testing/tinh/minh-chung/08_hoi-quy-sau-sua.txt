@@ -1,0 +1,62 @@
+$ php vendor/bin/phpunit --testsuite=Unit
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37
+Configuration: /var/www/html/phpunit.xml
+
+............................................                      44 / 44 (100%)
+
+Time: 00:00.613, Memory: 10.00 MB
+
+OK (44 tests, 54 assertions)
+
+$ php vendor/bin/phpunit --testdox tests/Feature/CartTest.php
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37
+Configuration: /var/www/html/phpunit.xml
+
+............                                                      12 / 12 (100%)
+
+Time: 00:19.751, Memory: 44.50 MB
+
+Cart (Tests\Feature\Cart)
+ ✔ Buyer can get cart badge count
+ ✔ Buyer can update cart item quantity
+ ✔ Buyer cannot update cart item quantity exceeding stock
+ ✔ Cart quantity limit is 99 with data set "thêm 99"
+ ✔ Cart quantity limit is 99 with data set "thêm 100"
+ ✔ Cart quantity limit is 99 with data set "cộng dồn 40 + 59 = 99"
+ ✔ Cart quantity limit is 99 with data set "cộng dồn 40 + 60 = 100"
+ ✔ Cart quantity limit is 99 with data set "sửa thành 99"
+ ✔ Cart quantity limit is 99 with data set "sửa thành 100"
+ ✔ Buyer can remove cart item
+ ✔ Buyer can bulk remove cart items
+ ✔ Buyer cannot modify another buyers cart item
+
+OK (12 tests, 33 assertions)
+
+$ php -d memory_limit=768M -d zend_extension=xdebug -d xdebug.mode=coverage vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --coverage-filter app/Domain/Cart --path-coverage --coverage-text tests/Unit/CartRulesWhiteBoxTest.php tests/Unit/CartRulesEpBvaTest.php
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37 with Xdebug 3.5.3
+
+.......................                                           23 / 23 (100%)
+
+Time: 00:05.128, Memory: 166.00 MB
+
+OK (23 tests, 23 assertions)
+
+
+Code Coverage Report:
+  2026-12-22 10:57:50
+
+ Summary:
+  Classes: 100.00% (1/1)
+  Methods: 100.00% (2/2)
+  Paths:   75.00% (6/8)
+  Branches:   100.00% (11/11)
+  Lines:   100.00% (9/9)
+
+App\Domain\Cart\CartRules
+  Methods: 100.00% ( 2/ 2)   Paths:  75.00% (  6/  8)   Branches: 100.00% ( 11/ 11)   Lines: 100.00% (  9/  9)

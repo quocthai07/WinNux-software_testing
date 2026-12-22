@@ -94,7 +94,7 @@ class OrderService
                 $variant = $item->productVariant;
 
                 if (! CartRules::allowsQuantity($item->quantity, $variant->stock_quantity)) {
-                    throw new Exception("Sản phẩm '{$variant->variant_name}' trong kho không đủ số lượng đáp ứng.", 400);
+                    throw new Exception("Sản phẩm '{$variant->variant_name}' không đủ tồn kho hoặc vượt giới hạn ".CartRules::MAX_QUANTITY." sản phẩm.", 400);
                 }
 
                 $itemsToInsert[] = [

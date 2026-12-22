@@ -22,6 +22,8 @@ Với hàm tính tổng, mỗi dòng đầu vào có `unit_price` là chuỗi s�
 
 ## 2. Hàm kiemTraSoLuongMua
 
+Mục 2.1 đến 2.6 phân tích mã trước khi sửa BUG-03 (commit `aebc66b`). Phần mã đã sửa nằm ở mục 2.7.
+
 ### 2.1. Mã nguồn đánh số nút
 
 ```php
@@ -99,7 +101,13 @@ R04.1 giới hạn số lượng tối đa là 99, nhưng hàm chỉ so `q` vớ
 | WB-SL-05 | (99, 200) | `true` | Đạt |
 | WB-SL-06 | (100, 200) | `false` | Không đạt, hàm trả `true` |
 
-Hai ca này được đặt vào nhóm `known-bug` và chạy riêng để theo dõi kết quả. Cấu hình [phpunit.xml](../../Shopmee/phpunit.xml) loại nhóm này khỏi lượt chạy mặc định, nên kết quả xanh của bộ Unit chưa bao gồm hai ca biên trên. [Log biên 99](../../5_MinhChung/TV4_Tinh/04_known-bug-bien-99.txt) lưu kết quả làm cơ sở cho phần kiểm thử hồi quy ở Mục 8. Giới hạn 99 hiện vẫn là câu hỏi làm rõ C02 cần nhóm chốt (xem mục 5).
+Ban đầu hai ca này nằm trong nhóm `known-bug` và chạy riêng, vì vậy bộ Unit ngày 20/12 vẫn xanh. [Log biên 99](minh-chung/04_known-bug-bien-99.txt) lưu kết quả lúc đó. Lỗi được ghi ở [Issue #5](https://github.com/quocthai07/WinNux-software_testing/issues/5) (BUG-03). Khi sửa lỗi, nhóm `known-bug` được bỏ để hai ca chạy cùng bộ Unit.
+
+### 2.7. Sau khi sửa BUG-03
+
+Điều kiện ở nút 4 đổi từ `$quantity > $stock` thành `$quantity > min($stock, 99)`. Hàm `min()` không tạo thêm nhánh, nên CFG, V(G) = 4, bốn đường cơ sở và ba ca MC/DC ở trên vẫn dùng được. Khi đó B là `q > min(S, 99)`. Các ca MC/DC đều có S = 10 nên giá trị của B không đổi.
+
+Sau khi sửa, WB-SL-05 và WB-SL-06 đều đạt. Bảng so sánh trước và sau nằm trong [Hoi-quy.md](Hoi-quy.md).
 
 ## 3. Hàm tinhTongGioHang
 
@@ -171,15 +179,17 @@ Không có bất thường ur, du hay dd: `$total` luôn được gán trước 
 
 ## 4. Kết quả chạy
 
+Số liệu dưới đây là của lần chạy trước khi sửa BUG-03. Kết quả sau khi sửa nằm trong [Hoi-quy.md](Hoi-quy.md).
+
 Bộ kiểm thử đã chạy ngày 20/12/2026 trong container `shopmee-web`, với PHP 8.2.37, PHPUnit 11.5.55 và Xdebug 3.5.3. Các ca hộp trắng nằm trong [CartRulesWhiteBoxTest.php](../../Shopmee/tests/Unit/CartRulesWhiteBoxTest.php). Sau khi bổ sung EP/BVA, hai file kiểm thử đã chạy chung và ghi nhận các kết quả sau:
 
 | Lượt chạy | Kết quả | Minh chứng |
 |---|---|---|
-| 9 ca hộp trắng (WB-SL-01 đến 04, WB-TT-01 đến 05), nằm trong lượt chạy 20 ca | 9/9 đạt | [Log 20 ca](../../5_MinhChung/TV4_Tinh/02_chay-20-ca.txt) |
-| Hai ca biên 99 trong file hộp trắng (WB-SL-05, 06), thuộc nhóm `known-bug` | WB-SL-05 đạt, WB-SL-06 không đạt: với q = 100 hàm trả `true`, trong khi R04.1 yêu cầu `false` | [Log biên 99](../../5_MinhChung/TV4_Tinh/04_known-bug-bien-99.txt) |
-| Cả bộ Unit (20 ca của Long, 20 ca bổ sung, 1 ca mẫu của Laravel) | 41/41 đạt, 51 phép khẳng định; nhóm `known-bug` không chạy | [Log bộ Unit](../../5_MinhChung/TV4_Tinh/05_bo-unit-nhu-ci.txt) |
+| 9 ca hộp trắng (WB-SL-01 đến 04, WB-TT-01 đến 05), nằm trong lượt chạy 20 ca | 9/9 đạt | [Log 20 ca](minh-chung/02_chay-20-ca.txt) |
+| Hai ca biên 99 trong file hộp trắng (WB-SL-05, 06), thuộc nhóm `known-bug` | WB-SL-05 đạt, WB-SL-06 không đạt: với q = 100 hàm trả `true`, trong khi R04.1 yêu cầu `false` | [Log biên 99](minh-chung/04_known-bug-bien-99.txt) |
+| Cả bộ Unit (20 ca của Long, 20 ca bổ sung, 1 ca mẫu của Laravel) | 41/41 đạt, 51 phép khẳng định; nhóm `known-bug` không chạy | [Log bộ Unit](minh-chung/05_bo-unit-nhu-ci.txt) |
 
-Độ bao phủ được đo bằng Xdebug trên `app/Domain/Cart` với bộ 20 ca bổ sung. [Log đo độ bao phủ](../../5_MinhChung/TV4_Tinh/03_do-bao-phu-nhanh.txt) ghi nhận:
+Độ bao phủ được đo bằng Xdebug trên `app/Domain/Cart` với bộ 20 ca bổ sung. [Log đo độ bao phủ](minh-chung/03_do-bao-phu-nhanh.txt) ghi nhận:
 
 | Chỉ số | Kết quả |
 |---|---:|
@@ -187,7 +197,7 @@ Bộ kiểm thử đã chạy ngày 20/12/2026 trong container `shopmee-web`, v�
 | Nhánh | 11/11 (100%) |
 | Đường đi theo Xdebug | 6/8 (75%) |
 
-Kết quả 11/11 nhánh đạt mục tiêu từ 80% nhánh trở lên cho hai hàm. Chi tiết được lưu trong [báo cáo HTML](../../5_MinhChung/TV4_Tinh/coverage-html/index.html) và [ảnh báo cáo](../../5_MinhChung/TV4_Tinh/06_bao-cao-html-CartRules.png).
+Kết quả 11/11 nhánh đạt mục tiêu từ 80% nhánh trở lên cho hai hàm. Chi tiết được lưu trong [báo cáo HTML](minh-chung/coverage-html/index.html) và [ảnh báo cáo](minh-chung/06_bao-cao-html-CartRules.png).
 
 Xdebug đếm đường đi trên các khối lệnh của máy ảo PHP chứ không trên CFG ở mức mã nguồn, nên số đường của Xdebug lệch với V(G). Hai đường chưa phủ là:
 
@@ -196,7 +206,7 @@ Xdebug đếm đường đi trên các khối lệnh của máy ảo PHP chứ k
 
 ## 5. Câu hỏi làm rõ và giới hạn
 
-1. C02, biên 99: bảng phân công ngày 18/12 ghi R04.1 là 1–99, còn bản kế hoạch nháp coi 99 là giới hạn dự kiến. WB-SL-06 không đạt theo bảng phân công; giới hạn này cần nhóm chốt trước khi kết luận lỗi chính thức.
+1. C02, biên 99: bảng phân công ngày 18/12 ghi R04.1 là 1–99, nên việc nhận 100 sản phẩm được tính là lỗi (BUG-03).
 2. Đặc tả chưa có số dòng tối đa trong giỏ hoặc đơn, nên chưa thiết kế được các ca n−1, n, n+1.
 3. Hàm tính tổng không làm tròn đơn giá có hơn hai chữ số lẻ và không kiểm tra giới hạn của cột CSDL. Những đầu vào nằm ngoài hợp đồng này không được dùng để kết luận lỗi.
 4. Độ bao phủ ở trên chỉ đo cho hai hàm, chưa đo toàn bộ mã Laravel.

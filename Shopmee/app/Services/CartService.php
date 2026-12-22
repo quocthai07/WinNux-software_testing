@@ -48,7 +48,7 @@ class CartService
                 // Tình huống đã có: Tính tổng số lượng mới xem có vượt kho không
                 $newQuantity = $cartItem->quantity + $quantity;
                 if (! CartRules::allowsQuantity($newQuantity, $variant->stock_quantity)) {
-                    throw new Exception("Tổng số lượng trong giỏ hàng ({$newQuantity}) vượt quá số lượng kho hiện có.", 400);
+                    throw new Exception("Tổng số lượng trong giỏ hàng ({$newQuantity}) vượt quá tồn kho hoặc giới hạn ".CartRules::MAX_QUANTITY." sản phẩm.", 400);
                 }
 
                 // Cập nhật tăng số lượng

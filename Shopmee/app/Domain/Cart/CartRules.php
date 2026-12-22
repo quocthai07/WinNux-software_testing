@@ -6,6 +6,9 @@ use Brick\Math\BigDecimal;
 
 final class CartRules
 {
+    /** R04.1: số lượng tối đa của một biến thể trong giỏ. */
+    public const MAX_QUANTITY = 99;
+
     /** Check the final quantity of one variant, including any units already in the cart. */
     public static function allowsQuantity(mixed $quantity, int $stock): bool
     {
@@ -13,7 +16,7 @@ final class CartRules
             return false;
         }
 
-        if ($quantity < 1 || $quantity > $stock) {
+        if ($quantity < 1 || $quantity > min($stock, self::MAX_QUANTITY)) {
             return false;
         }
 

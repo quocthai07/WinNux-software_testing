@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api\V1;
 
+use App\Domain\Cart\CartRules;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateCartItemRequest extends FormRequest
@@ -21,7 +22,7 @@ class UpdateCartItemRequest extends FormRequest
     {
         return [
             'cart_item_id' => 'required|integer|exists:cart_items,id',
-            'quantity'     => 'required|integer|min:1',
+            'quantity'     => 'required|integer|min:1|max:'.CartRules::MAX_QUANTITY,
         ];
     }
 
@@ -32,6 +33,7 @@ class UpdateCartItemRequest extends FormRequest
             'cart_item_id.exists'   => 'Sản phẩm trong giỏ hàng không tồn tại.',
             'quantity.required'     => 'Vui lòng nhập số lượng.',
             'quantity.min'          => 'Số lượng sản phẩm tối thiểu là 1.',
+            'quantity.max'          => 'Số lượng mua tối đa là '.CartRules::MAX_QUANTITY.' sản phẩm.',
         ];
     }
 }
