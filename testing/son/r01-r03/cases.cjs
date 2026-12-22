@@ -100,7 +100,7 @@ for (const [n, st, title, what] of [[20, 'pending', 'Từ chối tài khoản ch
       return denied(await t.login(body), ` Trạng thái trong MySQL: ${t.db('users', mail(n))[0].status}.`)
     }})
 for (const [title, u, data, why, pr] of [
-  ['Từ chối khi bỏ trống email và mật khẩu', {email: '', password: ''}, 'Email: (bỏ trống)\nMật khẩu: (bỏ trống)', 'trường bắt buộc', 'P1'],
+  ['Từ chối khi bỏ trống mật khẩu', {...k1, password: ''}, 'Email: khach1@shopmee.vn\nMật khẩu: (bỏ trống)', 'mật khẩu bắt buộc', 'P1'],
   ['Từ chối khi sai mật khẩu', {...k1, password: '12345679'}, 'khach1@shopmee.vn / 12345679', 'email hoặc mật khẩu không đúng', 'P1'],
   ['Từ chối email chưa đăng ký', {email: 'son.chuadangky@shopmee.vn', password: '12345678'}, 'son.chuadangky@shopmee.vn / 12345678', 'email hoặc mật khẩu không đúng', 'P1']])
   add({fn: R2, yc: 'R02.2', kt: 'EP', pr, title, pre: loginPre, data, steps: loginSteps, expect: `Từ chối đăng nhập và báo lỗi ${why}.`, run: async t => denied(await t.login(u))})

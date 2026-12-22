@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T06:19:55.796Z",
+ "at": "2026-12-22T11:21:13.634Z",
  "cases": [
   {
    "id": "TC-001",
@@ -278,8 +278,8 @@
     "POST /register 200",
     "POST /register/verify 200",
     "POST /auth/login 200",
-    "GET /categories 200",
-    "GET /products?page=1 200"
+    "GET /products?page=1 200",
+    "GET /categories 200"
    ]
   },
   {
@@ -361,11 +361,11 @@
    "yc": "R02.2",
    "kt": "EP",
    "pr": "P1",
-   "title": "Từ chối khi bỏ trống email và mật khẩu",
+   "title": "Từ chối khi bỏ trống mật khẩu",
    "pre": "Chưa đăng nhập. Mở http://localhost:5173/login.",
-   "data": "Email: (bỏ trống)\nMật khẩu: (bỏ trống)",
+   "data": "Email: khach1@shopmee.vn\nMật khẩu: (bỏ trống)",
    "steps": "1. Nhập email và mật khẩu.\n2. Bấm Đăng nhập.\n3. Đọc thông báo và thanh điều hướng.",
-   "expect": "Từ chối đăng nhập và báo lỗi trường bắt buộc.",
+   "expect": "Từ chối đăng nhập và báo lỗi mật khẩu bắt buộc.",
    "status": "Pass",
    "actual": "Trình duyệt chặn gửi. Báo \"Please fill out this field\". Không cấp token.",
    "log": []
@@ -420,7 +420,6 @@
    "log": [
     "POST /auth/login 200",
     "GET /products?page=1 200",
-    "GET /products?page=1 200",
     "GET /categories 200",
     "GET /products?page=1 200",
     "GET /categories 200"
@@ -441,7 +440,7 @@
    "actual": "Giao diện không gọi POST /auth/logout. GET /orders với token cũ nhận HTTP 200, đọc được 5 đơn của khach1.",
    "log": [
     "POST /auth/login 200",
-    "GET /categories 200",
+    "GET /products?page=1 200",
     "GET /products?page=1 200",
     "GET /categories 200",
     "GET /products?page=1 200",
@@ -534,10 +533,10 @@
    "status": "Fail",
    "actual": "HTTP 200. Hiển thị 12 sản phẩm. Thẻ đầu có ảnh, giá 590.000₫, còn lại: 50. Yêu cầu gửi đi: ?keyword=Tai nghe.",
    "log": [
-    "GET /categories 200",
     "GET /products?page=1 200",
     "GET /categories 200",
     "GET /products?page=1 200",
+    "GET /categories 200",
     "GET /products/search?keyword=Tai nghe&page=[object Object] 200"
    ]
   },
@@ -573,10 +572,10 @@
    "status": "Fail",
    "actual": "HTTP 200. Hiển thị 12 sản phẩm. Không có thông báo không tìm thấy. Yêu cầu gửi đi: ?keyword=xyzkhongco.",
    "log": [
-    "GET /categories 200",
     "GET /products?page=1 200",
     "GET /categories 200",
     "GET /products?page=1 200",
+    "GET /categories 200",
     "GET /products/search?keyword=xyzkhongco&page=[object Object] 200"
    ]
   },
@@ -594,10 +593,10 @@
    "status": "Fail",
    "actual": "HTTP 200. Hiển thị 12 sản phẩm. Không có thông báo không tìm thấy. Yêu cầu gửi đi: ?keyword=<script>alert(1)</script>.",
    "log": [
-    "GET /categories 200",
     "GET /products?page=1 200",
     "GET /categories 200",
     "GET /products?page=1 200",
+    "GET /categories 200",
     "GET /products/search?keyword=<script>alert(1)</script>&page=[object Object] 200"
    ]
   },
@@ -654,8 +653,8 @@
    "status": "Pass",
    "actual": "HTTP 200. Hiển thị Áo thun Cotton Basic Nam; Quần Jean Slimfit Nam. Thẻ đầu có ảnh, giá 150.000₫, còn lại: 45.",
    "log": [
-    "GET /categories 200",
     "GET /products?page=1 200",
+    "GET /categories 200",
     "GET /products?page=1 200",
     "GET /categories 200",
     "GET /products?page=1&category_id=3 200"
@@ -675,10 +674,10 @@
    "status": "Fail",
    "actual": "HTTP 200. Hiển thị 12 sản phẩm. Thẻ đầu có ảnh, giá 590.000₫, còn lại: 50. Yêu cầu gửi đi: ?keyword=chuột.",
    "log": [
-    "GET /categories 200",
     "GET /products?page=1 200",
     "GET /categories 200",
     "GET /products?page=1 200",
+    "GET /categories 200",
     "GET /products?page=1&category_id=2 200",
     "GET /products/search?keyword=chuột&page=[object Object] 200"
    ]
