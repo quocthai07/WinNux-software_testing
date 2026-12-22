@@ -8,6 +8,7 @@ use App\Models\CartItem;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class CartTest extends TestCase
@@ -120,6 +121,40 @@ class CartTest extends TestCase
             ]);
 
         $this->assertEquals(1, $item->fresh()->quantity);
+    }
+
+    /** R04.1, BUG-03: tồn kho 200 nên chỉ còn giới hạn 99 quyết định kết quả. */
+    public static function limit99(): array
+    {
+        // Số lượng có sẵn trong giỏ, thao tác, số lượng gửi lên, HTTP, số lượng sau thao tác.
+        return [
+            'thêm 99' => [0, 'add', 99, 200, 99],
+            'thêm 100' => [0, 'add', 100, 422, 0],
+            'cộng dồn 40 + 59 = 99' => [40, 'add', 59, 200, 99],
+            'cộng dồn 40 + 60 = 100' => [40, 'add', 60, 400, 40],
+            'sửa thành 99' => [1, 'update', 99, 200, 99],
+            'sửa thành 100' => [1, 'update', 100, 422, 1],
+        ];
+    }
+
+    #[DataProvider('limit99')]
+    public function test_cart_quantity_limit_is_99(int $before, string $action, int $quantity, int $status, int $after): void
+    {
+        $this->variant1->update(['stock_quantity' => 200]);
+        $item = $before ? $this->cart->items()->create([
+            'product_variant_id' => $this->variant1->id, 'quantity' => $before,
+        ]) : null;
+        $this->actingAs($this->buyer, 'sanctum');
+
+        $response = $action === 'add'
+            ? $this->postJson('/api/v1/cart/add', ['product_variant_id' => $this->variant1->id, 'quantity' => $quantity])
+            : $this->putJson('/api/v1/cart/update', ['cart_item_id' => $item->id, 'quantity' => $quantity]);
+
+        $response->assertStatus($status);
+        if ($status !== 200) {
+            $this->assertStringContainsString('99', $response->json('message'));
+        }
+        $this->assertSame($after, (int) $this->cart->items()->sum('quantity'));
     }
 
     /**

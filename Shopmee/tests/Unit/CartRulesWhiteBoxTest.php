@@ -4,7 +4,6 @@ namespace Tests\Unit;
 
 use App\Domain\Cart\CartRules;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
@@ -35,7 +34,6 @@ final class CartRulesWhiteBoxTest extends TestCase
         ];
     }
 
-    #[Group('known-bug')]
     #[DataProvider('upperBound')]
     #[TestDox('kiemTraSoLuongMua biên 99 của R04.1: $_dataName')]
     public function test_kiem_tra_so_luong_mua_bien_99(int $q, int $S, bool $expected): void
