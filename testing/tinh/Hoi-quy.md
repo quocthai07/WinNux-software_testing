@@ -9,7 +9,7 @@ BUG-03 ([Issue #5](https://github.com/quocthai07/WinNux-software_testing/issues/
 1. Commit thứ nhất chỉ sửa phần kiểm thử: đưa 3 ca biên 99 vào lượt chạy mặc định và thêm 6 ca gọi API ở mức 99 và 100. Mã ứng dụng giữ nguyên nên bộ hồi quy phải báo lỗi.
 2. Commit thứ hai sửa mã ứng dụng, sau đó chạy lại đúng bộ hồi quy đó.
 
-Hai commit được đẩy riêng để GitHub Actions ghi lại đủ hai lượt chạy.
+Hai commit được đẩy riêng để GitHub Actions ghi lại đủ hai lượt chạy. Cả hai nằm trong [PR #16](https://github.com/quocthai07/WinNux-software_testing/pull/16).
 
 ## 2. Phần mã đã sửa
 
@@ -54,9 +54,11 @@ Các ca đang đạt trước khi sửa vẫn đạt sau khi sửa. Chạy cả 
 | Lượt | Commit | PHPUnit Unit Tests | Playwright |
 |---|---|---|---|
 | Trước khi sửa | `806a314` | Không đạt ([lượt chạy](https://github.com/quocthai07/WinNux-software_testing/actions/runs/51039947865)) | Đạt |
-| Sau khi sửa | CHƯA ĐIỀN | CHƯA ĐIỀN | CHƯA ĐIỀN |
+| Sau khi sửa | `ffb0062` | Đạt ([lượt chạy](https://github.com/quocthai07/WinNux-software_testing/actions/runs/51040780781)) | Đạt |
 
 ![CI đỏ trước khi sửa](minh-chung/09_ci-do-truoc-sua.png)
+
+![CI đỏ ở commit 806a314, xanh ở commit ffb0062](minh-chung/10_ci-do-sang-xanh.png)
 
 CI chỉ chạy bộ Unit và Playwright. Kết quả 12 ca `CartTest` ở mục 3 là chạy trên máy.
 

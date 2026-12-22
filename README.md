@@ -12,7 +12,7 @@
 | 1 | Đổng Quốc Thái | 50.01.104.143 | Trưởng nhóm, Docker/CI, Đặc tả R01–R05, Kế hoạch, Báo cáo hoàn tất, ghép bài & video  |
 | 2 | Trần Nguyễn Xuân Sơn | 50.01.104.135 | 40 ca thủ công R01–R03, EP+BVA, nửa đầu RTM, 3–4 Issues, 5 kịch bản Playwright |
 | 3 | Nguyễn Hoàng Long | 50.01.104.085 | 0 ca thủ công R04–R05, EP+BVA, Bảng QĐ, Chuyển trạng thái, 2 phiên thăm dò, RTM, 3–4 Issues (5 Whys), 5 kịch bản Playwright |
-| 4 | Đặng Nhật Tinh | 50.01.104. | Hộp trắng 2 hàm PHP (CFG, V(G), MC/DC, vòng lặp), >=20 PHPUnit, coverage >=80%, PR hồi quy CI |
+| 4 | Đặng Nhật Tinh | 50.01.104.162 | Hộp trắng 2 hàm PHP (CFG, V(G), MC/DC, vòng lặp), >=20 PHPUnit, coverage >=80%, PR hồi quy CI |
 
 ## 3. Cấu trúc quản lý trên GitHub
 * **Bảng công việc (Projects):** Theo dõi tiến độ qua 4 trạng thái: `To do` $\rightarrow$ `In progress` $\rightarrow$ `Review` $\rightarrow$ `Done`.
