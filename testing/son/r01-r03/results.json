@@ -1,0 +1,737 @@
+{
+ "at": "2026-12-22T06:19:02.342Z",
+ "cases": [
+  {
+   "id": "TC-001",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.1",
+   "kt": "EP",
+   "title": "Từ chối đăng ký khi bỏ trống họ tên",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký.",
+   "expect": "Từ chối và báo lỗi họ tên bắt buộc. Không tạo tài khoản.",
+   "data": "Họ tên: (bỏ trống)\nEmail: son.tc001@shopmee.vn\nSĐT: 0901234567\nMật khẩu: Abcd1234\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Pass",
+   "actual": "Trình duyệt chặn gửi. Báo \"Please fill out this field\". Không tạo tài khoản mới.",
+   "log": []
+  },
+  {
+   "id": "TC-002",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.1",
+   "kt": "BVA",
+   "title": "Từ chối họ tên 1 ký tự (dưới biên dưới 2)",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký.",
+   "expect": "Từ chối và báo lỗi họ tên phải từ 2 đến 50 ký tự. Không tạo tài khoản.",
+   "data": "Họ tên: A (1 ký tự)\nEmail: son.tc002@shopmee.vn\nSĐT: 0901234567\nMật khẩu: Abcd1234\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Fail",
+   "actual": "HTTP 200. Báo \"Đăng ký thành công. Vui lòng nhập mã OTP để xác nhận\". Đã tạo tài khoản (họ tên 1 ký tự, mật khẩu 8 ký tự).",
+   "log": [
+    "POST /register 200"
+   ]
+  },
+  {
+   "id": "TC-003",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.1",
+   "kt": "BVA",
+   "title": "Chấp nhận họ tên 2 ký tự (biên dưới)",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký.",
+   "expect": "Chấp nhận họ tên 2 ký tự. Tạo tài khoản và chuyển sang bước nhập OTP.",
+   "data": "Họ tên: An (2 ký tự)\nEmail: son.tc003@shopmee.vn\nSĐT: 0901234567\nMật khẩu: Abcd1234\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Pass",
+   "actual": "HTTP 200. Báo \"Đăng ký thành công. Vui lòng nhập mã OTP để xác nhận\". Đã tạo tài khoản (họ tên 2 ký tự, mật khẩu 8 ký tự).",
+   "log": [
+    "POST /register 200"
+   ]
+  },
+  {
+   "id": "TC-004",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.1",
+   "kt": "BVA",
+   "title": "Chấp nhận họ tên 50 ký tự (biên trên)",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký.",
+   "expect": "Chấp nhận họ tên 50 ký tự. Tạo tài khoản và chuyển sang bước nhập OTP.",
+   "data": "Họ tên: \"Nguyễn \" + 43 chữ A (50 ký tự)\nEmail: son.tc004@shopmee.vn\nSĐT: 0901234567\nMật khẩu: Abcd1234\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Pass",
+   "actual": "HTTP 200. Báo \"Đăng ký thành công. Vui lòng nhập mã OTP để xác nhận\". Đã tạo tài khoản (họ tên 50 ký tự, mật khẩu 8 ký tự).",
+   "log": [
+    "POST /register 200"
+   ]
+  },
+  {
+   "id": "TC-005",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.1",
+   "kt": "BVA",
+   "title": "Từ chối họ tên 51 ký tự (trên biên trên 50)",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký.",
+   "expect": "Từ chối và báo lỗi họ tên phải từ 2 đến 50 ký tự. Không tạo tài khoản.",
+   "data": "Họ tên: \"Nguyễn \" + 44 chữ A (51 ký tự)\nEmail: son.tc005@shopmee.vn\nSĐT: 0901234567\nMật khẩu: Abcd1234\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Fail",
+   "actual": "HTTP 200. Báo \"Đăng ký thành công. Vui lòng nhập mã OTP để xác nhận\". Đã tạo tài khoản (họ tên 51 ký tự, mật khẩu 8 ký tự).",
+   "log": [
+    "POST /register 200"
+   ]
+  },
+  {
+   "id": "TC-006",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.2",
+   "kt": "EP",
+   "title": "Từ chối đăng ký khi bỏ trống email",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký.",
+   "expect": "Từ chối và báo lỗi email bắt buộc. Không tạo tài khoản.",
+   "data": "Họ tên: Nguyễn Văn A\nEmail: (bỏ trống)\nSĐT: 0901234567\nMật khẩu: Abcd1234\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Pass",
+   "actual": "Trình duyệt chặn gửi. Báo \"Please fill out this field\". Không tạo tài khoản mới.",
+   "log": []
+  },
+  {
+   "id": "TC-007",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.2",
+   "kt": "EP",
+   "title": "Từ chối email thiếu ký tự @",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký.",
+   "expect": "Từ chối và báo lỗi email sai định dạng. Không tạo tài khoản.",
+   "data": "Họ tên: Nguyễn Văn A\nEmail: son.tc007.shopmee.vn\nSĐT: 0901234567\nMật khẩu: Abcd1234\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Pass",
+   "actual": "Trình duyệt chặn gửi. Báo \"Please include an '@' in the email address. 'son.tc007.shopmee.vn' is missing an '@'\". Không tạo tài khoản mới.",
+   "log": []
+  },
+  {
+   "id": "TC-008",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.2",
+   "kt": "EP",
+   "title": "Từ chối email thiếu tên miền sau @",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký.",
+   "expect": "Từ chối và báo lỗi email sai định dạng. Không tạo tài khoản.",
+   "data": "Họ tên: Nguyễn Văn A\nEmail: son.tc008@\nSĐT: 0901234567\nMật khẩu: Abcd1234\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Pass",
+   "actual": "Trình duyệt chặn gửi. Báo \"Please enter a part following '@'. 'son.tc008@' is incomplete\". Không tạo tài khoản mới.",
+   "log": []
+  },
+  {
+   "id": "TC-009",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.2",
+   "kt": "EP",
+   "title": "Từ chối email đã có tài khoản",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký. Đã có tài khoản khach1@shopmee.vn.",
+   "expect": "Từ chối và báo lỗi email đã được sử dụng. Không tạo tài khoản.",
+   "data": "Họ tên: Nguyễn Văn A\nEmail: khach1@shopmee.vn\nSĐT: 0901234567\nMật khẩu: Abcd1234\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Pass",
+   "actual": "HTTP 422. Báo \"Email này đã được sử dụng trên hệ thống\". Không tạo tài khoản mới.",
+   "log": [
+    "POST /register 422"
+   ]
+  },
+  {
+   "id": "TC-010",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.2",
+   "kt": "Đoán lỗi",
+   "title": "Từ chối email trùng nhưng viết hoa",
+   "pr": "P2",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký. Đã có tài khoản khach1@shopmee.vn.",
+   "expect": "Từ chối và báo lỗi email đã được sử dụng. Không tạo tài khoản.",
+   "data": "Họ tên: Nguyễn Văn A\nEmail: KHACH1@SHOPMEE.VN\nSĐT: 0901234567\nMật khẩu: Abcd1234\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Pass",
+   "actual": "HTTP 422. Báo \"Email này đã được sử dụng trên hệ thống\". Không tạo tài khoản mới.",
+   "log": [
+    "POST /register 422"
+   ]
+  },
+  {
+   "id": "TC-011",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.3",
+   "kt": "EP",
+   "title": "Từ chối đăng ký khi bỏ trống mật khẩu",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký.",
+   "expect": "Từ chối và báo lỗi mật khẩu bắt buộc. Không tạo tài khoản.",
+   "data": "Họ tên: Nguyễn Văn A\nEmail: son.tc011@shopmee.vn\nSĐT: 0901234567\nMật khẩu: (bỏ trống)\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Pass",
+   "actual": "Trình duyệt chặn gửi. Báo \"Please fill out this field\". Không tạo tài khoản mới.",
+   "log": []
+  },
+  {
+   "id": "TC-012",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.3",
+   "kt": "BVA",
+   "title": "Từ chối mật khẩu 7 ký tự (dưới biên dưới 8)",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký.",
+   "expect": "Từ chối và báo lỗi mật khẩu tối thiểu 8 ký tự. Không tạo tài khoản.",
+   "data": "Họ tên: Nguyễn Văn A\nEmail: son.tc012@shopmee.vn\nSĐT: 0901234567\nMật khẩu: Abcd123 (7 ký tự)\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Pass",
+   "actual": "HTTP 422. Báo \"Mật khẩu phải chứa ít nhất 8 ký tự\". Không tạo tài khoản mới.",
+   "log": [
+    "POST /register 422"
+   ]
+  },
+  {
+   "id": "TC-013",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.3",
+   "kt": "BVA",
+   "title": "Chấp nhận mật khẩu 8 ký tự (biên dưới)",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký.",
+   "expect": "Chấp nhận mật khẩu 8 ký tự. Tạo tài khoản và chuyển sang bước nhập OTP.",
+   "data": "Họ tên: Nguyễn Văn A\nEmail: son.tc013@shopmee.vn\nSĐT: 0901234567\nMật khẩu: Abcd1234 (8 ký tự)\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Pass",
+   "actual": "HTTP 200. Báo \"Đăng ký thành công. Vui lòng nhập mã OTP để xác nhận\". Đã tạo tài khoản (họ tên 12 ký tự, mật khẩu 8 ký tự).",
+   "log": [
+    "POST /register 200"
+   ]
+  },
+  {
+   "id": "TC-014",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.3",
+   "kt": "BVA",
+   "title": "Chấp nhận mật khẩu 64 ký tự (biên trên)",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký.",
+   "expect": "Chấp nhận mật khẩu 64 ký tự. Tạo tài khoản và chuyển sang bước nhập OTP.",
+   "data": "Họ tên: Nguyễn Văn A\nEmail: son.tc014@shopmee.vn\nSĐT: 0901234567\nMật khẩu: \"Abcd1234\" lặp 8 lần (64 ký tự)\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Pass",
+   "actual": "HTTP 200. Báo \"Đăng ký thành công. Vui lòng nhập mã OTP để xác nhận\". Đã tạo tài khoản (họ tên 12 ký tự, mật khẩu 64 ký tự).",
+   "log": [
+    "POST /register 200"
+   ]
+  },
+  {
+   "id": "TC-015",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.3",
+   "kt": "BVA",
+   "title": "Từ chối mật khẩu 65 ký tự (trên biên trên 64)",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký.",
+   "expect": "Từ chối và báo lỗi mật khẩu tối đa 64 ký tự. Không tạo tài khoản.",
+   "data": "Họ tên: Nguyễn Văn A\nEmail: son.tc015@shopmee.vn\nSĐT: 0901234567\nMật khẩu: \"Abcd1234\" lặp 8 lần + x (65 ký tự)\nXác nhận: như mật khẩu",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Fail",
+   "actual": "HTTP 200. Báo \"Đăng ký thành công. Vui lòng nhập mã OTP để xác nhận\". Đã tạo tài khoản (họ tên 12 ký tự, mật khẩu 65 ký tự).",
+   "log": [
+    "POST /register 200"
+   ]
+  },
+  {
+   "id": "TC-016",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.3",
+   "kt": "EP",
+   "title": "Từ chối khi xác nhận mật khẩu không khớp",
+   "pr": "P1",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký.",
+   "expect": "Từ chối và báo lỗi mật khẩu xác nhận không khớp. Không tạo tài khoản.",
+   "data": "Họ tên: Nguyễn Văn A\nEmail: son.tc016@shopmee.vn\nSĐT: 0901234567\nMật khẩu: Abcd1234\nXác nhận: Abcd1235",
+   "steps": "1. Nhập dữ liệu ở cột bên trái.\n2. Bấm Đăng ký, đọc thông báo.\n3. Kiểm tra email trong bảng users.",
+   "status": "Pass",
+   "actual": "Nút Đăng ký bị khóa. Báo \"Mật khẩu xác nhận chưa trùng khớp\". Không tạo tài khoản mới.",
+   "log": []
+  },
+  {
+   "id": "TC-017",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.4",
+   "kt": "EP",
+   "pr": "P1",
+   "title": "Đăng ký hợp lệ, xác nhận OTP và đăng nhập được",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login, thẻ Đăng ký. Đọc được OTP trong email/nhật ký mail.",
+   "data": "Họ tên: Nguyễn Văn A\nEmail: son.tc017@shopmee.vn\nSĐT: 0901234567\nMật khẩu: Abcd1234",
+   "steps": "1. Nhập dữ liệu, bấm Đăng ký.\n2. Nhập mã OTP nhận được, bấm Xác nhận OTP.\n3. Đăng nhập bằng tài khoản vừa tạo.\n4. Xem vai trò, trạng thái trong bảng users.",
+   "expect": "Tạo tài khoản khách hàng, thông báo thành công. Đăng nhập được bằng tài khoản mới.",
+   "status": "Pass",
+   "actual": "HTTP 200. Báo \"Xác nhận OTP thành công. Tài khoản đã sẵn sàng đăng nhập\". Tài khoản buyer, active. Đăng nhập HTTP 200, hiện \"Xin chào, Nguyễn Văn A\".",
+   "log": [
+    "POST /register 200",
+    "POST /register/verify 200",
+    "POST /auth/login 200",
+    "GET /products?page=1 200",
+    "GET /categories 200",
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /cart/count 200",
+    "GET /cart/count 200"
+   ]
+  },
+  {
+   "id": "TC-018",
+   "fn": "R01 – Đăng ký",
+   "yc": "R01.4",
+   "kt": "Đoán lỗi",
+   "pr": "P1",
+   "title": "Mật khẩu lưu dạng băm và không lộ trong phản hồi",
+   "pre": "Chưa có tài khoản son.tc018@shopmee.vn.",
+   "data": "POST /register\nEmail: son.tc018@shopmee.vn\nMật khẩu: Abcd1234",
+   "steps": "1. Gửi POST /register rồi POST /auth/login.\n2. Tìm mật khẩu trong hai phản hồi.\n3. Xem cột password của bảng users.",
+   "expect": "CSDL chỉ lưu chuỗi băm, khác mật khẩu gốc. Phản hồi API không chứa mật khẩu.",
+   "status": "Pass",
+   "actual": "HTTP 200 và 200. Cột password là chuỗi bcrypt 60 ký tự ($2y$...). Hai phản hồi không chứa mật khẩu.",
+   "log": [
+    "POST /register 200",
+    "POST /auth/login 200"
+   ]
+  },
+  {
+   "id": "TC-019",
+   "fn": "R02 – Đăng nhập/Phiên",
+   "yc": "R02.1",
+   "kt": "EP",
+   "pr": "P1",
+   "title": "Đăng nhập đúng với tài khoản hoạt động",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login.",
+   "data": "khach1@shopmee.vn / 12345678",
+   "steps": "1. Nhập email và mật khẩu.\n2. Bấm Đăng nhập.\n3. Đọc thông báo và thanh điều hướng.",
+   "expect": "Đăng nhập thành công, cấp token và hiển thị tên Nguyễn Văn An.",
+   "status": "Pass",
+   "actual": "HTTP 200. Hiện \"Xin chào, Nguyễn Văn An\". Có token.",
+   "log": [
+    "POST /auth/login 200",
+    "GET /products?page=1 200",
+    "GET /categories 200",
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /cart/count 200",
+    "GET /cart/count 200"
+   ]
+  },
+  {
+   "id": "TC-020",
+   "fn": "R02 – Đăng nhập/Phiên",
+   "yc": "R02.1",
+   "kt": "EP",
+   "pr": "P1",
+   "title": "Từ chối tài khoản chưa xác nhận OTP",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login. Tài khoản son.tc020@shopmee.vn ở trạng thái pending.",
+   "data": "son.tc020@shopmee.vn / Abcd1234",
+   "steps": "1. Đăng ký tài khoản mới, dừng ở bước OTP, mở lại /login.\n2. Đăng nhập bằng tài khoản đó.\n3. Đọc thông báo và thanh điều hướng.",
+   "expect": "Từ chối vì tài khoản chưa kích hoạt. Không cấp token.",
+   "status": "Fail",
+   "actual": "HTTP 200. Đăng nhập được, hiện \"Xin chào, Nguyễn Văn A\". Đã cấp token. Trạng thái trong MySQL: pending.",
+   "log": [
+    "POST /register 200",
+    "POST /auth/login 200",
+    "GET /products?page=1 200",
+    "GET /cart/count 200",
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /cart/count 200",
+    "GET /categories 200"
+   ]
+  },
+  {
+   "id": "TC-021",
+   "fn": "R02 – Đăng nhập/Phiên",
+   "yc": "R02.1",
+   "kt": "EP",
+   "pr": "P1",
+   "title": "Từ chối tài khoản đã bị khóa",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login. Tài khoản son.tc021@shopmee.vn ở trạng thái blocked.",
+   "data": "son.tc021@shopmee.vn / Abcd1234",
+   "steps": "1. Dùng tài khoản đã bị khóa (status = blocked).\n2. Đăng nhập bằng tài khoản đó.\n3. Đọc thông báo và thanh điều hướng.",
+   "expect": "Từ chối vì tài khoản bị khóa. Không cấp token.",
+   "status": "Pass",
+   "actual": "HTTP 403. Báo \"Tai khoan cua ban da bi khoa. Vui long lien he quan tri vien\". Không cấp token. Trạng thái trong MySQL: blocked.",
+   "log": [
+    "POST /register 200",
+    "POST /auth/login 403"
+   ]
+  },
+  {
+   "id": "TC-022",
+   "fn": "R02 – Đăng nhập/Phiên",
+   "yc": "R02.2",
+   "kt": "EP",
+   "pr": "P1",
+   "title": "Từ chối khi bỏ trống email và mật khẩu",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login.",
+   "data": "Email: (bỏ trống)\nMật khẩu: (bỏ trống)",
+   "steps": "1. Nhập email và mật khẩu.\n2. Bấm Đăng nhập.\n3. Đọc thông báo và thanh điều hướng.",
+   "expect": "Từ chối đăng nhập và báo lỗi trường bắt buộc.",
+   "status": "Pass",
+   "actual": "Trình duyệt chặn gửi. Báo \"Please fill out this field\". Không cấp token.",
+   "log": []
+  },
+  {
+   "id": "TC-023",
+   "fn": "R02 – Đăng nhập/Phiên",
+   "yc": "R02.2",
+   "kt": "EP",
+   "pr": "P1",
+   "title": "Từ chối khi sai mật khẩu",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login.",
+   "data": "khach1@shopmee.vn / 12345679",
+   "steps": "1. Nhập email và mật khẩu.\n2. Bấm Đăng nhập.\n3. Đọc thông báo và thanh điều hướng.",
+   "expect": "Từ chối đăng nhập và báo lỗi email hoặc mật khẩu không đúng.",
+   "status": "Pass",
+   "actual": "HTTP 401. Báo \"Email hoac mat khau khong chinh xac\". Không cấp token.",
+   "log": [
+    "POST /auth/login 401"
+   ]
+  },
+  {
+   "id": "TC-024",
+   "fn": "R02 – Đăng nhập/Phiên",
+   "yc": "R02.2",
+   "kt": "EP",
+   "pr": "P1",
+   "title": "Từ chối email chưa đăng ký",
+   "pre": "Chưa đăng nhập. Mở http://localhost:5173/login.",
+   "data": "son.chuadangky@shopmee.vn / 12345678",
+   "steps": "1. Nhập email và mật khẩu.\n2. Bấm Đăng nhập.\n3. Đọc thông báo và thanh điều hướng.",
+   "expect": "Từ chối đăng nhập và báo lỗi email hoặc mật khẩu không đúng.",
+   "status": "Pass",
+   "actual": "HTTP 401. Báo \"Email hoac mat khau khong chinh xac\". Không cấp token.",
+   "log": [
+    "POST /auth/login 401"
+   ]
+  },
+  {
+   "id": "TC-025",
+   "fn": "R02 – Đăng nhập/Phiên",
+   "yc": "R02.3",
+   "kt": "Chuyển trạng thái",
+   "pr": "P1",
+   "title": "Đăng xuất rồi mở lại trang Đơn hàng",
+   "pre": "khach1 đã đăng nhập ở trang chủ.",
+   "data": "khach1@shopmee.vn / 12345678",
+   "steps": "1. Bấm Đăng xuất.\n2. Xem thanh điều hướng.\n3. Mở http://localhost:5173/orders.",
+   "expect": "Về trạng thái khách. Mở Đơn hàng bị chuyển sang trang Đăng nhập.",
+   "status": "Pass",
+   "actual": "Thanh điều hướng hiện nút Đăng nhập. Trình duyệt không còn token. /orders chuyển đến /login.",
+   "log": [
+    "POST /auth/login 200",
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /categories 200",
+    "GET /products?page=1 200"
+   ]
+  },
+  {
+   "id": "TC-026",
+   "fn": "R02 – Đăng nhập/Phiên",
+   "yc": "R02.3",
+   "kt": "Đoán lỗi",
+   "pr": "P1",
+   "title": "Token cũ phải mất hiệu lực sau khi bấm Đăng xuất",
+   "pre": "khach1 đã đăng nhập ở trang chủ.",
+   "data": "access_token của khach1, sao chép từ localStorage trước khi đăng xuất",
+   "steps": "1. Sao chép access_token (F12 > Application > Local Storage).\n2. Bấm Đăng xuất.\n3. Gửi GET /orders kèm token cũ, header Accept: application/json.",
+   "expect": "Token đã bị hủy. API từ chối với HTTP 401.",
+   "status": "Fail",
+   "actual": "Giao diện không gọi POST /auth/logout. GET /orders với token cũ nhận HTTP 200, đọc được 5 đơn của khach1.",
+   "log": [
+    "POST /auth/login 200",
+    "GET /products?page=1 200",
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /categories 200",
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /orders 200"
+   ]
+  },
+  {
+   "id": "TC-027",
+   "fn": "R02 – Đăng nhập/Phiên",
+   "yc": "R02.3",
+   "kt": "Chuyển trạng thái",
+   "pr": "P1",
+   "title": "API đăng xuất hủy token hiện tại",
+   "pre": "Đã lấy token của khach1 qua POST /auth/login.",
+   "data": "Authorization: Bearer <token của khach1>",
+   "steps": "1. Gửi GET /orders kèm token.\n2. Gửi POST /auth/logout.\n3. Gửi lại GET /orders với token đó.",
+   "expect": "Trước đăng xuất đọc được đơn. Sau đăng xuất API trả HTTP 401.",
+   "status": "Pass",
+   "actual": "GET /orders, POST /auth/logout, GET /orders lần lượt nhận HTTP 200, 200, 401.",
+   "log": [
+    "POST /auth/login 200",
+    "GET /orders 200",
+    "POST /auth/logout 200",
+    "GET /orders 401"
+   ]
+  },
+  {
+   "id": "TC-028",
+   "fn": "R02 – Đăng nhập/Phiên",
+   "yc": "R02.4",
+   "kt": "EP",
+   "pr": "P1",
+   "title": "Khách mở trang Đơn hàng và Giỏ hàng",
+   "pre": "Chưa đăng nhập, localStorage trống.",
+   "data": "/orders và /cart",
+   "steps": "1. Mở http://localhost:5173/orders.\n2. Mở http://localhost:5173/cart.",
+   "expect": "Cả hai trang chuyển sang trang Đăng nhập.",
+   "status": "Pass",
+   "actual": "/orders → /login. /cart → /login.",
+   "log": []
+  },
+  {
+   "id": "TC-029",
+   "fn": "R02 – Đăng nhập/Phiên",
+   "yc": "R02.4",
+   "kt": "EP",
+   "pr": "P1",
+   "title": "API xem đơn từ chối khi không có token",
+   "pre": "Không gửi header Authorization.",
+   "data": "GET /orders\nAccept: application/json",
+   "steps": "1. Gửi GET /orders không kèm token.\n2. Đọc mã HTTP và nội dung.",
+   "expect": "HTTP 401. Không trả dữ liệu đơn hàng.",
+   "status": "Pass",
+   "actual": "HTTP 401, \"Unauthenticated\". Không có dữ liệu đơn.",
+   "log": [
+    "GET /orders 401"
+   ]
+  },
+  {
+   "id": "TC-030",
+   "fn": "R02 – Đăng nhập/Phiên",
+   "yc": "R02.4",
+   "kt": "Đoán lỗi",
+   "pr": "P1",
+   "title": "API hủy đơn từ chối token giả",
+   "pre": "khach1 có đơn pending trong dữ liệu mẫu.",
+   "data": "POST /orders/{id đơn pending của khach1}/cancel\nAuthorization: Bearer 1|tokengia",
+   "steps": "1. Gửi yêu cầu hủy kèm token giả.\n2. Đọc lại trạng thái đơn trong MySQL.",
+   "expect": "HTTP 401. Đơn vẫn ở trạng thái pending.",
+   "status": "Pass",
+   "actual": "HTTP 401, \"Unauthenticated\". Đơn vẫn pending.",
+   "log": [
+    "POST /auth/login 200",
+    "GET /orders 200",
+    "POST /orders/1/cancel 401"
+   ]
+  },
+  {
+   "id": "TC-031",
+   "fn": "R03 – Tìm kiếm & Lọc",
+   "yc": "R03.1",
+   "kt": "EP",
+   "pr": "P1",
+   "title": "Tìm theo từ khóa khớp một sản phẩm",
+   "pre": "Mở http://localhost:5173. Dữ liệu mẫu có 12 sản phẩm đang bán.",
+   "data": "Từ khóa: Tai nghe",
+   "steps": "1. Nhập từ khóa vào ô tìm kiếm.\n2. Bấm Tìm kiếm.\n3. Xem danh sách và yêu cầu /products/search ở thẻ Network.",
+   "expect": "Chỉ hiển thị Tai nghe Bluetooth ShopMee Pro, đủ ảnh, giá bán và tồn kho.",
+   "status": "Fail",
+   "actual": "HTTP 200. Hiển thị 12 sản phẩm. Thẻ đầu có ảnh, giá 590.000₫, còn lại: 50. Yêu cầu gửi đi: ?keyword=Tai nghe.",
+   "log": [
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /products/search?keyword=Tai nghe&page=[object Object] 200"
+   ]
+  },
+  {
+   "id": "TC-032",
+   "fn": "R03 – Tìm kiếm & Lọc",
+   "yc": "R03.1",
+   "kt": "EP",
+   "pr": "P1",
+   "title": "API tìm kiếm trả đúng sản phẩm theo tên",
+   "pre": "API http://localhost:8080/api/v1. Dữ liệu mẫu 12 sản phẩm.",
+   "data": "GET /products/search?q=bàn phím",
+   "expect": "HTTP 200. Chỉ trả về Bàn phím cơ không dây 75%.",
+   "steps": "1. Gửi yêu cầu GET ở cột bên trái.\n2. Đối chiếu tên sản phẩm trong data với dữ liệu mẫu.",
+   "status": "Pass",
+   "actual": "HTTP 200. Trả về Bàn phím cơ không dây 75%.",
+   "log": [
+    "GET /categories 200",
+    "GET /products/search?q=bàn+phím 200"
+   ]
+  },
+  {
+   "id": "TC-033",
+   "fn": "R03 – Tìm kiếm & Lọc",
+   "yc": "R03.2",
+   "kt": "EP",
+   "pr": "P1",
+   "title": "Từ khóa không khớp sản phẩm nào",
+   "pre": "Mở http://localhost:5173. Dữ liệu mẫu có 12 sản phẩm đang bán.",
+   "data": "Từ khóa: xyzkhongco",
+   "steps": "1. Nhập từ khóa vào ô tìm kiếm.\n2. Bấm Tìm kiếm.\n3. Xem danh sách và yêu cầu /products/search ở thẻ Network.",
+   "expect": "Không lỗi HTTP 500. Danh sách trống và báo không tìm thấy sản phẩm.",
+   "status": "Fail",
+   "actual": "HTTP 200. Hiển thị 12 sản phẩm. Không có thông báo không tìm thấy. Yêu cầu gửi đi: ?keyword=xyzkhongco.",
+   "log": [
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /products/search?keyword=xyzkhongco&page=[object Object] 200"
+   ]
+  },
+  {
+   "id": "TC-034",
+   "fn": "R03 – Tìm kiếm & Lọc",
+   "yc": "R03.2",
+   "kt": "Đoán lỗi",
+   "pr": "P1",
+   "title": "Từ khóa chứa thẻ script",
+   "pre": "Mở http://localhost:5173. Dữ liệu mẫu có 12 sản phẩm đang bán.",
+   "data": "Từ khóa: <script>alert(1)</script>",
+   "steps": "1. Nhập từ khóa vào ô tìm kiếm.\n2. Bấm Tìm kiếm.\n3. Xem danh sách và yêu cầu /products/search ở thẻ Network.",
+   "expect": "Không lỗi HTTP 500. Danh sách trống và báo không tìm thấy sản phẩm. Không chạy mã script.",
+   "status": "Fail",
+   "actual": "HTTP 200. Hiển thị 12 sản phẩm. Không có thông báo không tìm thấy. Yêu cầu gửi đi: ?keyword=<script>alert(1)</script>.",
+   "log": [
+    "GET /products?page=1 200",
+    "GET /categories 200",
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /products/search?keyword=<script>alert(1)</script>&page=[object Object] 200"
+   ]
+  },
+  {
+   "id": "TC-035",
+   "fn": "R03 – Tìm kiếm & Lọc",
+   "yc": "R03.2",
+   "kt": "Đoán lỗi",
+   "pr": "P2",
+   "title": "API tìm kiếm với ký tự đặc biệt !@#$%",
+   "pre": "API http://localhost:8080/api/v1. Dữ liệu mẫu 12 sản phẩm.",
+   "data": "GET /products/search?q=!@#$%\n(mã hóa URL: %21%40%23%24%25)",
+   "expect": "Không lỗi HTTP 500. Danh sách trả về trống.",
+   "steps": "1. Gửi yêu cầu GET ở cột bên trái.\n2. Đối chiếu tên sản phẩm trong data với dữ liệu mẫu.",
+   "status": "Pass",
+   "actual": "HTTP 200. Trả về 0 sản phẩm.",
+   "log": [
+    "GET /categories 200",
+    "GET /products/search?q=!@#$%25 200"
+   ]
+  },
+  {
+   "id": "TC-036",
+   "fn": "R03 – Tìm kiếm & Lọc",
+   "yc": "R03.3",
+   "kt": "EP",
+   "pr": "P2",
+   "title": "Tìm kiếm khi bỏ trống từ khóa",
+   "pre": "Mở http://localhost:5173. Dữ liệu mẫu có 12 sản phẩm đang bán.",
+   "data": "Từ khóa: (bỏ trống)",
+   "steps": "1. Nhập từ khóa vào ô tìm kiếm.\n2. Bấm Tìm kiếm.\n3. Xem danh sách và yêu cầu /products/search ở thẻ Network.",
+   "expect": "Hiển thị lại đủ 12 sản phẩm đang bán.",
+   "status": "Pass",
+   "actual": "HTTP 200. Hiển thị 12 sản phẩm. Thẻ đầu có ảnh, giá 590.000₫, còn lại: 50. Yêu cầu gửi đi: ?keyword=.",
+   "log": [
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /products?page=1 200",
+    "GET /categories 200",
+    "GET /products/search?keyword=&page=[object Object] 200"
+   ]
+  },
+  {
+   "id": "TC-037",
+   "fn": "R03 – Tìm kiếm & Lọc",
+   "yc": "R03.4",
+   "kt": "EP",
+   "pr": "P1",
+   "title": "Lọc theo danh mục Thời trang Nam",
+   "pre": "Mở http://localhost:5173. Dữ liệu mẫu có 12 sản phẩm đang bán.",
+   "data": "Danh mục: Thời trang Nam",
+   "steps": "1. Bấm danh mục Thời trang Nam.\n2. Đối chiếu danh sách với dữ liệu mẫu.",
+   "expect": "Chỉ hiển thị Áo thun Cotton Basic Nam và Quần Jean Slimfit Nam.",
+   "status": "Pass",
+   "actual": "HTTP 200. Hiển thị Áo thun Cotton Basic Nam; Quần Jean Slimfit Nam. Thẻ đầu có ảnh, giá 150.000₫, còn lại: 45.",
+   "log": [
+    "GET /products?page=1 200",
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /categories 200",
+    "GET /products?page=1&category_id=3 200"
+   ]
+  },
+  {
+   "id": "TC-038",
+   "fn": "R03 – Tìm kiếm & Lọc",
+   "yc": "R03.4",
+   "kt": "Bảng quyết định",
+   "pr": "P1",
+   "title": "Kết hợp danh mục và từ khóa trên trang chủ",
+   "pre": "Mở http://localhost:5173. Dữ liệu mẫu có 12 sản phẩm đang bán.",
+   "data": "Danh mục: Laptop & Văn phòng\nTừ khóa: chuột",
+   "steps": "1. Bấm danh mục Laptop & Văn phòng.\n2. Nhập từ khóa, bấm Tìm kiếm.\n3. Xem danh sách, danh mục đang chọn và yêu cầu ở thẻ Network.",
+   "expect": "Chỉ hiển thị Chuột công thái học Silent (giao của hai điều kiện).",
+   "status": "Fail",
+   "actual": "HTTP 200. Hiển thị 12 sản phẩm. Thẻ đầu có ảnh, giá 590.000₫, còn lại: 50. Yêu cầu gửi đi: ?keyword=chuột.",
+   "log": [
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /categories 200",
+    "GET /products?page=1 200",
+    "GET /products?page=1&category_id=2 200",
+    "GET /products/search?keyword=chuột&page=[object Object] 200"
+   ]
+  },
+  {
+   "id": "TC-039",
+   "fn": "R03 – Tìm kiếm & Lọc",
+   "yc": "R03.4",
+   "kt": "Bảng quyết định",
+   "pr": "P1",
+   "title": "API kết hợp từ khóa và danh mục, có kết quả",
+   "pre": "API http://localhost:8080/api/v1. Dữ liệu mẫu 12 sản phẩm.",
+   "data": "GET /products?search=áo&category_id={Thời trang Nam}",
+   "expect": "Chỉ trả về Áo thun Cotton Basic Nam, không có áo của danh mục khác.",
+   "steps": "1. Gửi yêu cầu GET ở cột bên trái.\n2. Đối chiếu tên sản phẩm trong data với dữ liệu mẫu.",
+   "status": "Pass",
+   "actual": "HTTP 200. Trả về Áo thun Cotton Basic Nam.",
+   "log": [
+    "GET /categories 200",
+    "GET /products?search=áo&category_id=3 200"
+   ]
+  },
+  {
+   "id": "TC-040",
+   "fn": "R03 – Tìm kiếm & Lọc",
+   "yc": "R03.4",
+   "kt": "Bảng quyết định",
+   "pr": "P2",
+   "title": "API kết hợp từ khóa và danh mục không giao nhau",
+   "pre": "API http://localhost:8080/api/v1. Dữ liệu mẫu 12 sản phẩm.",
+   "data": "GET /products?search=Tai nghe&category_id={Thời trang Nữ}",
+   "expect": "HTTP 200. Danh sách trả về trống.",
+   "steps": "1. Gửi yêu cầu GET ở cột bên trái.\n2. Đối chiếu tên sản phẩm trong data với dữ liệu mẫu.",
+   "status": "Pass",
+   "actual": "HTTP 200. Trả về 0 sản phẩm.",
+   "log": [
+    "GET /categories 200",
+    "GET /products?search=Tai+nghe&category_id=4 200"
+   ]
+  }
+ ]
+}
