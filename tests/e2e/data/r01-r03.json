@@ -1,0 +1,9 @@
+{
+  "newUser": {"name": "Nguyễn Văn A", "phone": "0901234567", "password": "Abcd1234"},
+  "otp": "246810",
+  "customer": {"name": "Nguyễn Văn An", "email": "khach1@shopmee.vn", "password": "12345678"},
+  "protectedPages": ["/orders", "/cart"],
+  "category": "Thời trang Nam",
+  "categoryProducts": ["Áo thun Cotton Basic Nam", "Quần Jean Slimfit Nam"],
+  "productTotal": 12
+}
