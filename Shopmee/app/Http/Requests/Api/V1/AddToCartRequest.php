@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api\V1;
 
+use App\Domain\Cart\CartRules;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -25,8 +26,8 @@ class AddToCartRequest extends FormRequest
         return [
             // Kiểm tra ID biến thể phải tồn tại trong bảng product_variants
             'product_variant_id' => 'required|integer|exists:product_variants,id',
-            // Số lượng mua tối thiểu là 1
-            'quantity'           => 'required|integer|min:1',
+            // Số lượng mua từ 1 đến 99 (R04.1)
+            'quantity'           => 'required|integer|min:1|max:'.CartRules::MAX_QUANTITY,
         ];
     }
 
@@ -37,6 +38,7 @@ class AddToCartRequest extends FormRequest
             'product_variant_id.exists'   => 'Sản phẩm hoặc biến thể này không tồn tại.',
             'quantity.required'           => 'Vui lòng nhập số lượng.',
             'quantity.min'                => 'Số lượng mua tối thiểu phải từ 1 sản phẩm.',
+            'quantity.max'                => 'Số lượng mua tối đa là '.CartRules::MAX_QUANTITY.' sản phẩm.',
         ];
     }
 }

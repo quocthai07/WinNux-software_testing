@@ -1,0 +1,75 @@
+$ php vendor/bin/phpunit --testsuite=Unit
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37
+Configuration: /var/www/html/phpunit.xml
+
+......F..............................F......                      44 / 44 (100%)
+
+Time: 00:00.535, Memory: 12.00 MB
+
+There were 2 failures:
+
+1) Tests\Unit\CartRulesEpBvaTest::test_kiem_tra_so_luong_mua_bien_99 with data set "SM-UT-027 BVA q = S = 100" (100, 100, false)
+Failed asserting that true is identical to false.
+
+/var/www/html/tests/Unit/CartRulesEpBvaTest.php:42
+
+2) Tests\Unit\CartRulesWhiteBoxTest::test_kiem_tra_so_luong_mua_bien_99 with data set "WB-SL-06 q = 100, tồn 200" (100, 200, false)
+Failed asserting that true is identical to false.
+
+/var/www/html/tests/Unit/CartRulesWhiteBoxTest.php:41
+
+FAILURES!
+Tests: 44, Assertions: 54, Failures: 2.
+
+$ php vendor/bin/phpunit --testdox tests/Feature/CartTest.php
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37
+Configuration: /var/www/html/phpunit.xml
+
+....F.F.F...                                                      12 / 12 (100%)
+
+Time: 00:21.583, Memory: 44.50 MB
+
+Cart (Tests\Feature\Cart)
+ ✔ Buyer can get cart badge count
+ ✔ Buyer can update cart item quantity
+ ✔ Buyer cannot update cart item quantity exceeding stock
+ ✔ Cart quantity limit is 99 with data set "thêm 99"
+ ✘ Cart quantity limit is 99 with data set "thêm 100"
+   │
+   │ Expected response status code [422] but received 200.
+   │ Failed asserting that 200 is identical to 422.
+   │
+   │ /var/www/html/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+   │ /var/www/html/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+   │ /var/www/html/tests/Feature/CartTest.php:153
+   │
+ ✔ Cart quantity limit is 99 with data set "cộng dồn 40 + 59 = 99"
+ ✘ Cart quantity limit is 99 with data set "cộng dồn 40 + 60 = 100"
+   │
+   │ Expected response status code [400] but received 200.
+   │ Failed asserting that 200 is identical to 400.
+   │
+   │ /var/www/html/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+   │ /var/www/html/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+   │ /var/www/html/tests/Feature/CartTest.php:153
+   │
+ ✔ Cart quantity limit is 99 with data set "sửa thành 99"
+ ✘ Cart quantity limit is 99 with data set "sửa thành 100"
+   │
+   │ Expected response status code [422] but received 200.
+   │ Failed asserting that 200 is identical to 422.
+   │
+   │ /var/www/html/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+   │ /var/www/html/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+   │ /var/www/html/tests/Feature/CartTest.php:153
+   │
+ ✔ Buyer can remove cart item
+ ✔ Buyer can bulk remove cart items
+ ✔ Buyer cannot modify another buyers cart item
+
+FAILURES!
+Tests: 12, Assertions: 27, Failures: 3.

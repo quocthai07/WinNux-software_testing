@@ -4,18 +4,11 @@ namespace Tests\Unit;
 
 use App\Domain\Cart\CartRules;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
-/**
- * Các ca hộp trắng trong testing/tinh/Hop-trang.md.
- * Kết quả mong đợi tính từ R04.1 (số lượng nguyên 1–99, không vượt tồn kho)
- * và R04.3 (tổng = Σ đơn giá × số lượng, giỏ rỗng = 0).
- */
 final class CartRulesWhiteBoxTest extends TestCase
 {
-    /** Đường cơ sở P1–P4. Ba ca 01, 03, 04 cũng là bộ MC/DC cho (q < 1 || q > S). */
     public static function basisPaths(): array
     {
         return [
@@ -33,7 +26,6 @@ final class CartRulesWhiteBoxTest extends TestCase
         self::assertSame($expected, CartRules::allowsQuantity($q, $S));
     }
 
-    /** Biên 99 của R04.1. Mã không kiểm tra mức này nên CFG không có nút tương ứng; hai ca lấy từ BVA trên đặc tả. */
     public static function upperBound(): array
     {
         return [
@@ -42,8 +34,6 @@ final class CartRulesWhiteBoxTest extends TestCase
         ];
     }
 
-    // Nhóm known-bug bị loại trong phpunit.xml để CI không đỏ vì lỗi đã biết. Bỏ #[Group] này khi PR sửa biên 99 được merge.
-    #[Group('known-bug')]
     #[DataProvider('upperBound')]
     #[TestDox('kiemTraSoLuongMua biên 99 của R04.1: $_dataName')]
     public function test_kiem_tra_so_luong_mua_bien_99(int $q, int $S, bool $expected): void
@@ -51,7 +41,6 @@ final class CartRulesWhiteBoxTest extends TestCase
         self::assertSame($expected, CartRules::allowsQuantity($q, $S));
     }
 
-    /** Kiểm thử vòng lặp với 0, 1, 2, 5 và 100 lần lặp. Đặc tả chưa có số dòng tối đa n nên chưa có ca n−1, n, n+1. */
     public static function loops(): array
     {
         $line = static fn (string $price, int $qty): array => ['unit_price' => $price, 'quantity' => $qty];
