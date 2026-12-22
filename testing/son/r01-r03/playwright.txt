@@ -1,0 +1,10 @@
+
+Running 5 tests using 1 worker
+
+  ✓  1 son-r01-r03.spec.js:20:1 › PW-01 | TC-017 | Đăng ký hợp lệ, xác nhận OTP và đăng nhập (4.0s)
+  ✓  2 son-r01-r03.spec.js:38:1 › PW-02 | TC-009 | Từ chối đăng ký với email đã có tài khoản (2.4s)
+  ✓  3 son-r01-r03.spec.js:53:1 › PW-03 | TC-019, TC-025 | Đăng nhập rồi đăng xuất trên giao diện (3.3s)
+  ✓  4 son-r01-r03.spec.js:67:1 › PW-04 | TC-028, TC-029 | Chặn khách vào trang và API cần đăng nhập (2.2s)
+  ✓  5 son-r01-r03.spec.js:78:1 › PW-05 | TC-036, TC-037 | Lọc danh mục và tìm với từ khóa trống (2.1s)
+
+  5 passed (14.5s)
